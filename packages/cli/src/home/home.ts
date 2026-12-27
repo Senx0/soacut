@@ -36,6 +36,7 @@ import {
   drawPath,
   isOption,
   nameWidth,
+  signature,
   strip,
   type Option,
   type Row,
@@ -201,11 +202,13 @@ class Home extends Asker {
           says = c.t.says(c.now.soa.percent),
           truth = c.t.truth(open, unproven),
           tint = { fg: open ? 'path' : unproven ? 'doubt' : 'holds', bold: true } as const,
-          pad = ' '.repeat(Math.max(0, Math.floor((paper.room - cells(x.tagline)) / 2)))
+          pad = ' '.repeat(Math.max(0, Math.floor((paper.room - cells(x.tagline)) / 2))),
+          signed = signature(paper, this.lang)
         return [
           ...this.wordmark(paper),
           ...(cells(x.tagline) <= paper.room ? [paper.line([pad, [x.tagline, { fg: 'soft' }]])] : []),
-          paper.line(),
+          ...signed,
+          ...(signed.length && lost ? [] : [paper.line()]), // the common window has no line to spare for both
           paper.line([
             [`${column(say(c.model.org.name, this.lang), paper.room - cells(date) - 1)} `, { bold: true }],
             [date, { fg: 'soft' }],

@@ -65,6 +65,7 @@ a {
   outline-offset: 2px;
 }
 .night :focus-visible,
+.bottom :focus-visible,
 .trial :focus-visible {
   outline-color: #fff;
 }
@@ -307,11 +308,70 @@ main h2 {
 .words dd {
   color: var(--soft);
 }
+/* The dark end of a page stands at the end of the window, also when the page is short. */
+@media screen {
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  main {
+    flex: 1 0 auto;
+  }
+}
 .bottom {
-  padding-block: 24px 32px;
-  border-top: 1px solid var(--rule);
-  color: var(--soft);
+  padding-block: 32px 24px;
+  background: var(--night);
+  color: #b9cfc3;
   font-size: 0.875rem;
+}
+.owner,
+.fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.owner b {
+  display: block;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.owner > p > b {
+  font-size: 1.5rem;
+}
+.owner > a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line-closed);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+.owner > a:hover {
+  border-color: #fff;
+  background: #1d4636;
+}
+.owner > a > svg {
+  flex: none;
+  color: #fff;
+}
+/* The arrow points out of the page, so it turns with the language. */
+.owner .away {
+  margin-inline-start: auto;
+}
+[dir='rtl'] .away {
+  transform: scaleX(-1);
+}
+.fine {
+  gap: 8px 32px;
+  margin-block-start: 32px;
+  padding-block-start: 16px;
+  border-top: 1px solid #1d4636;
 }
 .notice {
   margin-block: 0 16px;
@@ -1203,6 +1263,7 @@ td {
   inset-block-end: 0;
   z-index: 6;
   background: var(--night);
+  border-top: 1px solid var(--line-closed); /* the end of the page is as dark */
   color: #fff;
 }
 .trial > div {
@@ -1224,6 +1285,9 @@ td {
 
 /* ---------- Phone ---------- */
 @media (max-width: 699px) {
+  .owner > a {
+    flex: 1 0 100%;
+  }
   .segments span {
     padding-inline: 12px;
   }

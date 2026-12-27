@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { analyze, markdownReport, say } from '@soacut/core'
+import { analyze, markdownReport, OWNER, say } from '@soacut/core'
 import { download, templateZip } from './files.ts'
 import { Guide } from './pages/Guide.tsx'
 import { MapPage } from './pages/MapPage.tsx'
@@ -162,8 +162,40 @@ function TrialBar() {
   )
 }
 
+/** The end of every page: whose project this is, and what a result does not say. */
+function Footer() {
+  const { state, s } = useSite()
+  return (
+    <footer className="bottom">
+      <div className="wrap owner">
+        <p>
+          {say(OWNER.by, state.lang)} <b>{OWNER.name}</b>
+        </p>
+        {/* It opens apart from this page, so files that were opened here are not lost. */}
+        <a href={OWNER.linkedin} target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+          <span>
+            <b>LinkedIn</b> <span dir="ltr">{OWNER.linkedin.replace(/^https:\/\/www\.|\/$/g, '')}</span>
+          </span>
+          <svg className="away" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </a>
+      </div>
+      <div className="wrap fine">
+        <p>{s.limits}</p>
+        <p className="code" dir="ltr">
+          © {OWNER.since} {OWNER.name}
+        </p>
+      </div>
+    </footer>
+  )
+}
+
 function Site() {
-  const { state, dispatch, s, d } = useSite(),
+  const { state, dispatch, d } = useSite(),
     { panel, route } = state,
     Screen = SCREENS[route.page],
     close = () => dispatch({ type: 'panel', panel: null })
@@ -176,9 +208,7 @@ function Site() {
       <main id="main" tabIndex={-1} className="wrap">
         <Screen />
       </main>
-      <footer className="wrap bottom">
-        <p>{s.limits}</p>
-      </footer>
+      <Footer />
       <TrialBar />
       <p className="unseen" aria-live="polite">
         {d.t.truth(count('open'), count('unproven'))}

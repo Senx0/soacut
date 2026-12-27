@@ -2,6 +2,7 @@ import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { OWNER } from '@soacut/core'
 import { describe, expect, it } from 'vitest'
 import { files } from '../../core/test/sample.ts'
 import { createFolder, holdsIsms, readFolder } from '../src/folder.ts'
@@ -74,6 +75,14 @@ describe('the home screen', () => {
     expect(window.page).toContain('The SoA says 100% implemented. The path is open to 2 targets.')
     expect(window.page).toContain('► See the result')
     expect(window.page).toContain('█████████')
+    expect(window.pages[0]!.length).toBeLessThanOrEqual(24)
+  })
+  it.each(['en', 'ar'] as const)('says whose project it is in %s, also when a folder is gone', async (lang) => {
+    const window = new Window([]),
+      lost = fakeWorld({ lang, folder: '/work/isms' }, { check: () => 'missing' })
+    await home(window, lost)
+    expect(window.page).toContain('isms')
+    expect(window.page.split('\n').find((line) => line.includes(OWNER.linkedin))).toContain(OWNER.name)
     expect(window.pages[0]!.length).toBeLessThanOrEqual(24)
   })
   it('result, target, path, fix: four times Enter', async () => {

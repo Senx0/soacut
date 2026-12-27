@@ -88,14 +88,22 @@ for (const lang of ['ar', 'en']) {
   }
   await finish(await drawTerminal({ lang, columns: 100, rows: 30 }), `terminal-${lang}`)
 }
-// The name and the line under it, from the first page of the menu.
-await finish(await drawTerminal({ lang: 'en', columns: 100, rows: 30, height: 12 }), 'banner')
+// The name, the line under it, and whose project it is, from the first page of the menu.
+await finish(await drawTerminal({ lang: 'en', columns: 100, rows: 30, height: 13 }), 'banner')
+// The same from the end of every page of the site, on a laptop and on a phone, without the small print.
+for (const [name, width] of Object.entries({ owner: 880, 'owner-phone': 360 })) {
+  const page = await openSite({ lang: 'en', width, height: 800, scale: 2 }),
+    top = Math.ceil((await page.locator('.bottom').boundingBox()).y), // whole pixels, so no light line shows on the edge
+    end = Math.floor((await page.locator('.fine').boundingBox()).y)
+  await finish(await page.screenshot({ fullPage: true, clip: { x: 0, y: top, width, height: end - top } }), name)
+  await page.close()
+}
 
 const keys = ['enter'],
   frames = []
 for (const [key, seconds] of DEMO) {
   if (key) keys.push(key)
-  frames.push([await finish(await drawTerminal({ lang: 'en', keys, columns: 100, rows: 30, height: 25 })), seconds])
+  frames.push([await finish(await drawTerminal({ lang: 'en', keys, columns: 100, rows: 30, height: 26 })), seconds])
 }
 save(animate(frames), 'demo')
 save(frames[2][0], 'demo-still') // for readers who turned motion off

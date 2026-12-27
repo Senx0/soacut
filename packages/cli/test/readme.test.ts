@@ -1,4 +1,4 @@
-import { CATALOG, FILES, GLOSSARY, SHAPE } from '@soacut/core'
+import { CATALOG, FILES, GLOSSARY, OWNER, SHAPE } from '@soacut/core'
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -90,6 +90,11 @@ describe('the README', () => {
   })
   it('explains the words as the tool does', () => {
     for (const [word, meaning] of GLOSSARY) expect(README).toContain(`| **${word.en}** | ${meaning.en} |`)
+  })
+  it('says whose project it is, as the tool and the licence do', () => {
+    expect(read('LICENSE')).toContain(`Copyright (c) ${OWNER.since} ${OWNER.name}\n`)
+    for (const file of ['README.md', 'README.ar.md'])
+      expect(read(file)).toContain(`[${OWNER.name}](https://github.com/${OWNER.name}) ([LinkedIn](${OWNER.linkedin}))`)
   })
   it('counts the controls that can stop an attacker as the catalogue does', () => {
     const count = (guard: string | null) => CATALOG.filter((c) => c.guard === guard).length

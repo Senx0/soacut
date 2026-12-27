@@ -1,10 +1,12 @@
 import {
   addDays,
+  OWNER,
   say,
   timelineBars,
   type Analysis,
   type ForecastEvent,
   type GuardResult,
+  type Lang,
   type Messages,
   type Model,
   type Status,
@@ -40,6 +42,17 @@ export function strip(paper: Paper, company: string, date: string): string {
   const room = paper.room - 8 - cells(date) - 2,
     name = column(company, Math.max(0, room))
   return paper.line([...brand(paper), `  ${name}  `, [date, { fg: 'soft' }]], 'strip')
+}
+
+/** The bar under the wordmark: whose project this is, and where to find them. A window too narrow for it goes without. */
+export function signature(paper: Paper, lang: Lang): string[] {
+  const { name, linkedin } = OWNER,
+    space = (by: string) => paper.room - cells(by + name + linkedin),
+    by = [`${say(OWNER.by, lang)} `, ''].find((x) => space(x) >= 2)
+  if (by === undefined) return []
+  // An address reads from the left in both languages.
+  const address = `\u2066${linkedin}\u2069`
+  return [paper.line([[by, { fg: 'soft' }], [name, { bold: true }], ' '.repeat(space(by)), address], 'strip')]
 }
 
 /** A choice in a menu, or a title between choices. */

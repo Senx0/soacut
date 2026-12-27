@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { FILES } from '../packages/core/src/load.ts'
+import { OWNER } from '../packages/core/src/owner.ts'
 import { strings } from '../packages/web/src/strings.ts'
 
 const s = strings('ar'),
@@ -280,6 +281,18 @@ test('the language is one press away and stays chosen', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('The SoA says 100% implemented. The path is open to 2 targets.')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})
+
+test('the end of the page says whose project it is, and their LinkedIn opens apart from it', async ({ page }) => {
+  for (const lang of ['ar', 'en'] as const) {
+    await page.goto(`/?lang=${lang}`)
+    const end = page.getByRole('contentinfo'),
+      link = end.getByRole('link', { name: 'LinkedIn' })
+    await expect(end).toContainText(`${OWNER.by[lang]} ${OWNER.name}`)
+    await expect(end).toContainText(`© ${OWNER.since} ${OWNER.name}`)
+    await expect(link).toHaveAttribute('href', OWNER.linkedin)
+    await expect(link).toHaveAttribute('target', '_blank')
+  }
 })
 
 test('a link carries the target and the date', async ({ page }) => {

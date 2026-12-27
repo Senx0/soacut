@@ -2,6 +2,8 @@
 
 # SOACUT
 
+مشروع **[Senx0](https://github.com/Senx0)** · **[LinkedIn](https://www.linkedin.com/in/salma-ahmad-/)**
+
 بيان التطبيق (SoA) يقول إن كل الضوابط مطبّقة. فهل بقي طريق مفتوح إلى أهم أصل عندكم؟
 
 هذه نسخة مختصرة. كل أمر وكل حقل وكل التفاصيل في [النسخة الإنجليزية](README.md).
@@ -99,6 +101,6 @@ npm start
 
 ## الرخصة
 
-المشروع ملك [Senx0](https://github.com/Senx0)، ومفتوح برخصة MIT، انظر [LICENSE](LICENSE). الخط IBM Plex Sans Arabic برخصة OFL. نص معيار ISO/IEC 27001 غير موجود هنا: نستخدم أرقام الضوابط والبنود بصياغة خاصة بالمشروع.
+المشروع ملك [Senx0](https://github.com/Senx0) ([LinkedIn](https://www.linkedin.com/in/salma-ahmad-/))، ومفتوح برخصة MIT، انظر [LICENSE](LICENSE). الخط IBM Plex Sans Arabic برخصة OFL. نص معيار ISO/IEC 27001 غير موجود هنا: نستخدم أرقام الضوابط والبنود بصياغة خاصة بالمشروع.
 
 </div>

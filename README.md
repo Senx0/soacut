@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" width="100%" alt="SOACUT. Finds the way in that your own ISO 27001 records leave open.">
+  <a href="https://www.linkedin.com/in/salma-ahmad-/"><img src="docs/images/banner.png" width="100%" alt="SOACUT. Finds the way in that your own ISO 27001 records leave open. A project by Senx0, on LinkedIn at linkedin.com/in/salma-ahmad-."></a>
 </p>
 
 <h1 align="center">Your SoA says 100%. Can an attacker still get in?</h1>
@@ -7,6 +7,10 @@
 <p align="center">
   <b>SOACUT tests whether a Statement of Applicability is telling the truth.</b><br>
   It reads the records you already keep for ISO/IEC 27001, walks in the way an attacker would, and shows the path that is still open, the records that opened it, and the fewest changes that cut it.
+</p>
+
+<p align="center">
+  A project by <a href="https://github.com/Senx0"><b>Senx0</b></a> · <a href="https://www.linkedin.com/in/salma-ahmad-/"><b>LinkedIn</b></a>
 </p>
 
 <p align="center">
@@ -747,10 +751,19 @@ Ideas, corrections, and disagreements are welcome. [CONTRIBUTING.md](CONTRIBUTIN
 
 ## Licence
 
-SOACUT belongs to [Senx0](https://github.com/Senx0) and is free under the [MIT licence](LICENSE): use it, change it, and build on it, at work too, as long as the copyright notice stays with it.
+SOACUT belongs to [Senx0](https://github.com/Senx0) ([LinkedIn](https://www.linkedin.com/in/salma-ahmad-/)) and is free under the [MIT licence](LICENSE): use it, change it, and build on it, at work too, as long as the copyright notice stays with it.
 
 The font is IBM Plex Sans Arabic, under the SIL Open Font License. The licences of everything that is built into the website travel with it, in `licenses.md`.
 
 Baydar Retail is made up, and any likeness to a real company is unintended. ISO/IEC 27001 belongs to ISO and IEC. This project is not connected to them, and it contains none of the text of the standard: only the numbers of controls and clauses, with wording of its own.
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/salma-ahmad-/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/images/owner-phone.png">
+      <img src="docs/images/owner.png" width="100%" alt="A project by Senx0. LinkedIn: linkedin.com/in/salma-ahmad-">
+    </picture>
+  </a>
+</p>
 
 <p align="center"><b>S</b>tatement <b>O</b>f <b>A</b>pplicability: <b>C</b>ontrols <b>U</b>nder <b>T</b>est</p>

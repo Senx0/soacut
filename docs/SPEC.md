@@ -8,8 +8,8 @@
 
 **هذا الملف جزأين:**
 
-1. **المواصفات**، من هنا إلى السطر 1402. تُقرأ كاملة.
-2. **الملفات الجاهزة**، 103 ملف مجرّب. لا تُقرأ من هنا. تُستخرج بسكربت صغير (القسم 1.1)، وبعدها يُقرأ كل ملف من مكانه وقت الحاجة.
+1. **المواصفات**، من هنا إلى السطر 1404. تُقرأ كاملة.
+2. **الملفات الجاهزة**، 104 ملف مجرّب. لا تُقرأ من هنا. تُستخرج بسكربت صغير (القسم 1.1)، وبعدها يُقرأ كل ملف من مكانه وقت الحاجة.
 
 **لمن يبني المشروع من هذا الملف:** حط الملف في مجلد فاضي، وابدأ من القسم 1، وامش على المراحل في القسم 12 وحدة وحدة.
 
@@ -42,7 +42,7 @@
 ### 1.1 أول خطوة: استخرج الملفات الجاهزة
 
 1. حط هذا الملف في مجلد فاضي باسم `SOACUT.md`.
-2. احفظ الكود التالي باسم `extract.mjs` في نفس المجلد، وشغّله بالأمر `node extract.mjs`. لازم يطبع `103 files`.
+2. احفظ الكود التالي باسم `extract.mjs` في نفس المجلد، وشغّله بالأمر `node extract.mjs`. لازم يطبع `104 files`.
 
 ```js
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -98,7 +98,7 @@ npm run e2e
 | أداة التيرمنال `packages/cli` | الشاشة والأوامر، كاملة ومجرّبة في تيرمنالات حقيقية | استخدمها كما هي |
 | الموقع `packages/web` | ست شاشات كاملة، ومجرّبة في متصفح حقيقي | شغّله وشوف كل شاشة بعينك |
 | الشركة الوهمية `examples/baydar` | كاملة | لا تلمسها، الاختبارات تقارن نتيجتها بالحرف |
-| الاختبارات | 193 اختبار بدون متصفح، و82 في المتصفح | شغّلها |
+| الاختبارات | 196 اختبار بدون متصفح، و84 في المتصفح | شغّلها |
 | `README.md` و `README.ar.md` و `LICENSE` | جاهزة | راجعها (القسم 14) |
 | صور الـREADME | السكربت جاهز، والصور تنصنع عندك | `npm run images` |
 | ملفات GitHub | كاملة | راجع القسم 10 |
@@ -629,8 +629,9 @@ SOACUT يقرأ نفس السجلات الموجودة عند الشركة، و�
 
 1. اسم **SOACUT** كبير وعريض، بتدرج وظل، على خلفية ليلية (8.4).
 2. سطر يقول وش تسوي الأداة.
-3. الشركة المفتوحة وتاريخ النتيجة، وتحتها نفس الجملتين اللي في أول الموقع.
-4. القائمة، وأول خيار محدد وجاهز لـ Enter:
+3. شريط التوقيع: مشروع مين، وفي الجهة الثانية عنوان LinkedIn كامل عشان ينضغط من التيرمنال. النافذة الأضيق منه تنفتح بدونه.
+4. الشركة المفتوحة وتاريخ النتيجة، وتحتها نفس الجملتين اللي في أول الموقع.
+5. القائمة، وأول خيار محدد وجاهز لـ Enter:
 
 ```
  ► See the result        Which targets an attacker reaches, and how
@@ -643,7 +644,7 @@ SOACUT يقرأ نفس السجلات الموجودة عند الشركة، و�
 
    وتحتها اللغة، ثم الخروج.
 
-5. سطر يقول وش يسوي كل زر في هذي الصفحة.
+6. سطر يقول وش يسوي كل زر في هذي الصفحة.
 
 أول مرة تشتغل تسأل عن اللغة قبل هذا كله، وتتذكر الجواب.
 
@@ -937,7 +938,7 @@ interface State {
 
 **اللوحات** (`Sheet`): `<dialog>` واحد لكل التفاصيل. على الجوال يطلع من تحت، وعلى اللابتوب يفتح على الجنب بعرض 480 بكسل. ثلاثة أنواع: لوحة ضابط، ولوحة أصل، وفتح الملفات.
 
-**التذييل:** جملة `limits` في كل الشاشات.
+**التذييل:** لوحة داكنة في آخر كل شاشة. فوق: مشروع مين، وبطاقة LinkedIn. وتحت: جملة `limits` وسطر الحقوق. الرابط ينفتح في صفحة ثانية، فما تضيع الملفات المفتوحة في هذي. الاسم والعنوان من مكان واحد للموقع والتيرمنال: `packages/core/src/owner.ts`. وإذا الشاشة قصيرة، يبقى التذييل في آخر النافذة. شريط التجربة تحته وبنفس لونه، ويفصل بينهم خط.
 
 ### 9.6 شاشة النتيجة
 
@@ -1277,7 +1278,7 @@ tmux kill-session -t look
 
 ### 13.1 بدون متصفح
 
-193 اختبار، تشتغل بـ `npm test`:
+196 اختبار، تشتغل بـ `npm test`:
 
 - كل سبب من أسباب الحكم لحاله، والحالات الطرفية في التواريخ.
 - الشركة الوهمية: الحالات والطرق والتعديلات والمخاطر والجدول الزمني.
@@ -1290,11 +1291,11 @@ tmux kill-session -t look
 - حسابات شاشات الموقع: التجربة والحالة.
 - رسم الخريطة على شبكات عشوائية: ما فيه صندوقين متراكبين، وكل خط ينتهي عند صندوقه، ونفس البيانات تعطي نفس الرسم.
 - نصوص الموقع باللغتين، والدليل، وفتح الملفات، والروابط. وما فيه جملة خارج ملفات النصوص، لا في الموقع ولا في شاشة التيرمنال.
-- الـREADME: كل مثال فيه يشتغل ويطلع نفس الناتج، وكل حقل وأمر وخيار ورابط وصورة مذكورة فيه موجودة فعلاً.
+- الـREADME: كل مثال فيه يشتغل ويطلع نفس الناتج، وكل حقل وأمر وخيار ورابط وصورة مذكورة فيه موجودة فعلاً. واسم صاحب المشروع وحسابه نفس اللي في الأداة والرخصة.
 
 ### 13.2 في المتصفح
 
-82 اختبار في `e2e/site.spec.ts`، تشتغل بـ `npm run e2e` على النسخة المبنية، وكل واحد ينعاد على مقاس لابتوب ومقاس جوال. أي خطأ في الـconsole أو أي طلب يطلع برا الموقع يفشّل الاختبار. تغطي:
+84 اختبار في `e2e/site.spec.ts`، تشتغل بـ `npm run e2e` على النسخة المبنية، وكل واحد ينعاد على مقاس لابتوب ومقاس جوال. أي خطأ في الـconsole أو أي طلب يطلع برا الموقع يفشّل الاختبار. تغطي:
 
 1. الصفحة الأولى بجملتيها وأهدافها الأربعة والرسمة.
 2. تجربة تعديل، وشريط التجربة، والمسح.
@@ -1304,7 +1305,7 @@ tmux kill-session -t look
 6. الخريطة من برا ومن داخل الشركة.
 7. البحث في السجلات بالإملاء الدارج، والفلتر.
 8. ملفاتك: ملفات سليمة، وملف فيه خطأ، والقالب بعد تنزيله، وملف غريب، وتحديث المجلد مع `soacut ui`، والتنبيهات.
-9. اللغة وبقاؤها بعد التحديث، والرابط المباشر.
+9. اللغة وبقاؤها بعد التحديث، والرابط المباشر، وصاحب المشروع وحسابه في التذييل.
 10. لوحة المفاتيح.
 11. كل شاشة باللغتين: ما فيه تمرير أفقي على 320 بكسل، وصفر مخالفات في فحص axe.
 12. كل شاشة على ورق A4 باللغتين: ما فيه أزرار، ولا جدول أو خريطة مقطوعة، وخط المهاجم ما يمر فوق جدار. وأسماء البدائل وسطر التجربة موجودة.
@@ -1324,12 +1325,12 @@ tmux kill-session -t look
 
 `README.md` بالإنجليزي هو الكامل: القصة، والتشغيل، وشاشة التيرمنال، والموقع، وكل أمر وحقل، وطريقة الحكم، والحدود. و `README.ar.md` نسخة عربية مختصرة، وكل واحد يشير للثاني. كل مثال في الإنجليزي اختبار (13.1)، فأي تغيير في الناتج لازم يتغير معه.
 
-الصور تنصنع بالأمر `npm run images` بعد البناء: لقطات من الموقع، وشاشة التيرمنال مرسومة من ناتجها نفسه خانة خانة، وعرض متحرك من خمس صفحات (`demo.png`، ومعه صورة ثابتة لمن يفضّل بدون حركة). فكل ما تغيّر الشكل أعد تشغيل الأمر.
+الصور تنصنع بالأمر `npm run images` بعد البناء: لقطات من الموقع، وشاشة التيرمنال مرسومة من ناتجها نفسه خانة خانة، وعرض متحرك من خمس صفحات (`demo.png`، ومعه صورة ثابتة لمن يفضّل بدون حركة)، وبطاقة صاحب المشروع من تذييل الموقع (`owner.png`، ونسخة للجوال). فكل ما تغيّر الشكل أعد تشغيل الأمر.
 
 **المشروع منشور في حساب صاحبه** `Senx0`، والنشر دايماً بطلب منه. إذا انتقل لحساب ثاني:
 
 1. بدّل `Senx0` في `README.md` و `README.ar.md` و `package.json` بالحساب الجديد. يضبط معه رابط الموقع ورابط النسخ ومثال طلبات الدمج.
-2. اسم صاحب الحقوق في `LICENSE` هو `Senx0`، ويبقى في كل نسخة لأن الرخصة تشترطه.
+2. اسم صاحب الحقوق في `LICENSE` هو `Senx0`، ويبقى في كل نسخة لأن الرخصة تشترطه. والاسم وحساب LinkedIn اللي يطلعون في الموقع والتيرمنال في `packages/core/src/owner.ts`.
 3. بعد الرفع، افتح تبويب Actions وانتظر النتيجة على Linux و Windows و macOS. إذا طاح نظام، صلّح السبب قبل أي شيء ثاني.
 4. فعّل الموقع مرة وحدة: Settings ثم Pages ثم Source: GitHub Actions.
 5. فعّل البلاغات الخاصة، لأن `SECURITY.md` يعتمد عليها: Settings ثم Advanced Security ثم Private vulnerability reporting.
@@ -1344,6 +1345,7 @@ tmux kill-session -t look
 - **ملفات zip:** الحجم ينفحص قبل فك الضغط، والحد 5 ميجابايت.
 - **النصوص من الملفات:** React يعرضها كنص، وممنوع `dangerouslySetInnerHTML`. وفي التيرمنال تنطبع بدون أي رمز تحكم (5.8).
 - **حقوق المعيار:** نص ISO/IEC 27001 محمي. المشروع يستخدم أرقام الضوابط والبنود فقط، والتسميات والشرح بصياغته. لا تنسخ أي جملة من المعيار في أي ملف.
+- **حقوق المشروع:** ملك `Senx0` برخصة MIT. الاسم وحساب LinkedIn في آخر كل شاشة في الموقع، وفي أول صفحة في التيرمنال، وفي ملفين الـREADME.
 - **رخص المكتبات:** البناء يكتبها في `licenses.md` داخل مجلد الموقع، ومعها رخصة الخط، فتنتقل مع أي نسخة تنشرها.
 - **الشركة الوهمية** لازم يبان إنها وهمية في كل مكان تظهر فيه.
 
@@ -1631,7 +1633,7 @@ jobs:
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The font is IBM Plex Sans Arabic under the OFL. The text of ISO/IEC 27001 is not included: control and clause numbers are used with this project's own wording.
+SOACUT belongs to [Senx0](https://github.com/Senx0) ([LinkedIn](https://www.linkedin.com/in/salma-ahmad-/)). MIT, see [LICENSE](LICENSE). The font is IBM Plex Sans Arabic under the OFL. The text of ISO/IEC 27001 is not included: control and clause numbers are used with this project's own wording.
 ```
 
 **`README.ar.md`**
@@ -1738,7 +1740,7 @@ npm start
 
 ## الرخصة
 
-MIT، انظر [LICENSE](LICENSE). الخط IBM Plex Sans Arabic برخصة OFL. نص معيار ISO/IEC 27001 غير موجود هنا: نستخدم أرقام الضوابط والبنود بصياغة خاصة بالمشروع.
+المشروع ملك [Senx0](https://github.com/Senx0) ([LinkedIn](https://www.linkedin.com/in/salma-ahmad-/)). MIT، انظر [LICENSE](LICENSE). الخط IBM Plex Sans Arabic برخصة OFL. نص معيار ISO/IEC 27001 غير موجود هنا: نستخدم أرقام الضوابط والبنود بصياغة خاصة بالمشروع.
 
 </div>
 ```
@@ -2309,6 +2311,7 @@ export * from './load.ts'
 export * from './plural.ts'
 export * from './messages.ts'
 export * from './glossary.ts'
+export * from './owner.ts'
 export * from './search.ts'
 export * from './starter.ts'
 export * from './report.ts'
@@ -4492,6 +4495,19 @@ export const GLOSSARY: [word: Both, meaning: Both][] = [
 ]
 ```
 
+**`packages/core/src/owner.ts`**
+
+```ts file=packages/core/src/owner.ts
+/** Who SOACUT belongs to. The site and the terminal menu show it, and tests hold LICENSE and the README files to it. */
+export const OWNER = {
+  by: { ar: 'مشروع', en: 'A project by' },
+  name: 'Senx0',
+  since: 2026,
+  /** With the slash at its end: some terminals that make addresses clickable leave out a hyphen that ends one. */
+  linkedin: 'https://www.linkedin.com/in/salma-ahmad-/',
+} as const
+```
+
 **`packages/core/src/search.ts`**
 
 ```ts file=packages/core/src/search.ts
@@ -5441,6 +5457,7 @@ import {
   drawPath,
   isOption,
   nameWidth,
+  signature,
   strip,
   type Option,
   type Row,
@@ -5606,11 +5623,13 @@ class Home extends Asker {
           says = c.t.says(c.now.soa.percent),
           truth = c.t.truth(open, unproven),
           tint = { fg: open ? 'path' : unproven ? 'doubt' : 'holds', bold: true } as const,
-          pad = ' '.repeat(Math.max(0, Math.floor((paper.room - cells(x.tagline)) / 2)))
+          pad = ' '.repeat(Math.max(0, Math.floor((paper.room - cells(x.tagline)) / 2))),
+          signed = signature(paper, this.lang)
         return [
           ...this.wordmark(paper),
           ...(cells(x.tagline) <= paper.room ? [paper.line([pad, [x.tagline, { fg: 'soft' }]])] : []),
-          paper.line(),
+          ...signed,
+          ...(signed.length && lost ? [] : [paper.line()]), // the common window has no line to spare for both
           paper.line([
             [`${column(say(c.model.org.name, this.lang), paper.room - cells(date) - 1)} `, { bold: true }],
             [date, { fg: 'soft' }],
@@ -6633,11 +6652,13 @@ export type Texts = ReturnType<typeof texts>
 ```ts file=packages/cli/src/home/draw.ts
 import {
   addDays,
+  OWNER,
   say,
   timelineBars,
   type Analysis,
   type ForecastEvent,
   type GuardResult,
+  type Lang,
   type Messages,
   type Model,
   type Status,
@@ -6673,6 +6694,17 @@ export function strip(paper: Paper, company: string, date: string): string {
   const room = paper.room - 8 - cells(date) - 2,
     name = column(company, Math.max(0, room))
   return paper.line([...brand(paper), `  ${name}  `, [date, { fg: 'soft' }]], 'strip')
+}
+
+/** The bar under the wordmark: whose project this is, and where to find them. A window too narrow for it goes without. */
+export function signature(paper: Paper, lang: Lang): string[] {
+  const { name, linkedin } = OWNER,
+    space = (by: string) => paper.room - cells(by + name + linkedin),
+    by = [`${say(OWNER.by, lang)} `, ''].find((x) => space(x) >= 2)
+  if (by === undefined) return []
+  // An address reads from the left in both languages.
+  const address = `\u2066${linkedin}\u2069`
+  return [paper.line([[by, { fg: 'soft' }], [name, { bold: true }], ' '.repeat(space(by)), address], 'strip')]
 }
 
 /** A choice in a menu, or a title between choices. */
@@ -8891,7 +8923,7 @@ createRoot(document.getElementById('root')!).render(
 
 ```tsx file=packages/web/src/App.tsx
 import { useEffect } from 'react'
-import { analyze, markdownReport, say } from '@soacut/core'
+import { analyze, markdownReport, OWNER, say } from '@soacut/core'
 import { download, templateZip } from './files.ts'
 import { Guide } from './pages/Guide.tsx'
 import { MapPage } from './pages/MapPage.tsx'
@@ -9053,8 +9085,40 @@ function TrialBar() {
   )
 }
 
+/** The end of every page: whose project this is, and what a result does not say. */
+function Footer() {
+  const { state, s } = useSite()
+  return (
+    <footer className="bottom">
+      <div className="wrap owner">
+        <p>
+          {say(OWNER.by, state.lang)} <b>{OWNER.name}</b>
+        </p>
+        {/* It opens apart from this page, so files that were opened here are not lost. */}
+        <a href={OWNER.linkedin} target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+          <span>
+            <b>LinkedIn</b> <span dir="ltr">{OWNER.linkedin.replace(/^https:\/\/www\.|\/$/g, '')}</span>
+          </span>
+          <svg className="away" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </a>
+      </div>
+      <div className="wrap fine">
+        <p>{s.limits}</p>
+        <p className="code" dir="ltr">
+          © {OWNER.since} {OWNER.name}
+        </p>
+      </div>
+    </footer>
+  )
+}
+
 function Site() {
-  const { state, dispatch, s, d } = useSite(),
+  const { state, dispatch, d } = useSite(),
     { panel, route } = state,
     Screen = SCREENS[route.page],
     close = () => dispatch({ type: 'panel', panel: null })
@@ -9067,9 +9131,7 @@ function Site() {
       <main id="main" tabIndex={-1} className="wrap">
         <Screen />
       </main>
-      <footer className="wrap bottom">
-        <p>{s.limits}</p>
-      </footer>
+      <Footer />
       <TrialBar />
       <p className="unseen" aria-live="polite">
         {d.t.truth(count('open'), count('unproven'))}
@@ -11888,6 +11950,7 @@ a {
   outline-offset: 2px;
 }
 .night :focus-visible,
+.bottom :focus-visible,
 .trial :focus-visible {
   outline-color: #fff;
 }
@@ -12126,11 +12189,70 @@ main h2 {
 .words dd {
   color: var(--soft);
 }
+/* The dark end of a page stands at the end of the window, also when the page is short. */
+@media screen {
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  main {
+    flex: 1 0 auto;
+  }
+}
 .bottom {
-  padding-block: 24px 32px;
-  border-top: 1px solid var(--rule);
-  color: var(--soft);
+  padding-block: 32px 24px;
+  background: var(--night);
+  color: #b9cfc3;
   font-size: 0.875rem;
+}
+.owner,
+.fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.owner b {
+  display: block;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.owner > p > b {
+  font-size: 1.5rem;
+}
+.owner > a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line-closed);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+.owner > a:hover {
+  border-color: #fff;
+  background: #1d4636;
+}
+.owner > a > svg {
+  flex: none;
+  color: #fff;
+}
+/* The arrow points out of the page, so it turns with the language. */
+.owner .away {
+  margin-inline-start: auto;
+}
+[dir='rtl'] .away {
+  transform: scaleX(-1);
+}
+.fine {
+  gap: 8px 32px;
+  margin-block-start: 32px;
+  padding-block-start: 16px;
+  border-top: 1px solid #1d4636;
 }
 .notice {
   margin-block: 0 16px;
@@ -13022,6 +13144,7 @@ td {
   inset-block-end: 0;
   z-index: 6;
   background: var(--night);
+  border-top: 1px solid var(--line-closed); /* the end of the page is as dark */
   color: #fff;
 }
 .trial > div {
@@ -13043,6 +13166,9 @@ td {
 
 /* ---------- Phone ---------- */
 @media (max-width: 699px) {
+  .owner > a {
+    flex: 1 0 100%;
+  }
   .segments span {
     padding-inline: 12px;
   }
@@ -14120,6 +14246,7 @@ describe('the terminal tool', () => {
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { OWNER } from '@soacut/core'
 import { describe, expect, it } from 'vitest'
 import { files } from '../../core/test/sample.ts'
 import { createFolder, holdsIsms, readFolder } from '../src/folder.ts'
@@ -14192,6 +14319,14 @@ describe('the home screen', () => {
     expect(window.page).toContain('The SoA says 100% implemented. The path is open to 2 targets.')
     expect(window.page).toContain('► See the result')
     expect(window.page).toContain('█████████')
+    expect(window.pages[0]!.length).toBeLessThanOrEqual(24)
+  })
+  it.each(['en', 'ar'] as const)('says whose project it is in %s, also when a folder is gone', async (lang) => {
+    const window = new Window([]),
+      lost = fakeWorld({ lang, folder: '/work/isms' }, { check: () => 'missing' })
+    await home(window, lost)
+    expect(window.page).toContain('isms')
+    expect(window.page.split('\n').find((line) => line.includes(OWNER.linkedin))).toContain(OWNER.name)
     expect(window.pages[0]!.length).toBeLessThanOrEqual(24)
   })
   it('result, target, path, fix: four times Enter', async () => {
@@ -14982,6 +15117,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { FILES } from '../packages/core/src/load.ts'
+import { OWNER } from '../packages/core/src/owner.ts'
 import { strings } from '../packages/web/src/strings.ts'
 
 const s = strings('ar'),
@@ -15259,6 +15395,18 @@ test('the language is one press away and stays chosen', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('The SoA says 100% implemented. The path is open to 2 targets.')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})
+
+test('the end of the page says whose project it is, and their LinkedIn opens apart from it', async ({ page }) => {
+  for (const lang of ['ar', 'en'] as const) {
+    await page.goto(`/?lang=${lang}`)
+    const end = page.getByRole('contentinfo'),
+      link = end.getByRole('link', { name: 'LinkedIn' })
+    await expect(end).toContainText(`${OWNER.by[lang]} ${OWNER.name}`)
+    await expect(end).toContainText(`© ${OWNER.since} ${OWNER.name}`)
+    await expect(link).toHaveAttribute('href', OWNER.linkedin)
+    await expect(link).toHaveAttribute('target', '_blank')
+  }
 })
 
 test('a link carries the target and the date', async ({ page }) => {
