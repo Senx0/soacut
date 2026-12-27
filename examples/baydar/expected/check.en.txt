@@ -1,0 +1,69 @@
+Baydar Retail (fictional)  as of 2027-01-15
+
+The SoA says    91 of 91 applicable controls are implemented (100%)
+The paths say   2 open, 1 unproven, 1 closed
+On the map      20 claims of protection: 13 hold, 1 unproven, 6 do not hold
+
+OPEN  Code repository
+  Internet
+   |  A malicious site while browsing (C-06)
+   |  x A.8.7 Malware protection: Developer laptops is excepted by EX-03 until 2027-02-10
+   |  x A.8.23 Web filtering: does not cover Developer laptops
+  Developer laptops
+   |  A developer's open session (C-13)
+   |  x A.8.16 Monitoring: response took 540 min against a target of 60 (EV-11)
+  Code repository
+  Any one of these cuts it:
+    1. Apply A.8.7 to Developer laptops and close EX-03
+    2. Extend A.8.23 to cover Developer laptops
+    3. Bring A.8.16 response on Code repository from 540 down to 60 min, then measure again
+
+OPEN  Payroll system
+  Internet
+   |  Signing in with a stolen contractor account (C-02)
+   |  x A.8.5 Secure authentication: Contractor VPN is excepted by EX-01 until 2027-03-31
+  Contractor VPN
+   |  Direct access inside the network (C-07)
+   |  x A.8.22 Network segregation: Legacy server is excepted by EX-02 until 2027-06-30
+  Legacy server
+   |  The working hours export account (C-12)
+   |  x A.8.3 Access restriction: does not cover Payroll system
+  Payroll system
+  Any one of these cuts it:
+    1. Apply A.8.5 to Contractor VPN and close EX-01
+    2. Apply A.8.22 to Legacy server and close EX-02
+    3. Extend A.8.3 to cover Payroll system
+
+UNPROVEN  Customer data
+  Internet
+   |  Signing in with a stolen contractor account (C-02)
+   |  x A.8.5 Secure authentication: Contractor VPN is excepted by EX-01 until 2027-03-31
+  Contractor VPN
+   |  Direct access inside the network (C-07)
+   |  x A.8.22 Network segregation: Legacy server is excepted by EX-02 until 2027-06-30
+  Legacy server
+   |  An old admin account used for reports (C-11)
+   |  ? A.8.2 Privileged access: its evidence on Customer data expired on 2026-12-31 (EV-09)
+  Customer data
+  Any one of these cuts it:
+    1. Apply A.8.5 to Contractor VPN and close EX-01
+    2. Apply A.8.22 to Legacy server and close EX-02
+    3. Renew the evidence for A.8.2 on Customer data (EV-09)
+
+CLOSED  Backups
+  Held by 1 control on its weakest path:
+    + A.8.16 Monitoring: evidence EV-12 is valid until 2027-04-30
+
+Fewest changes that close every target: 2
+  1. Apply A.8.5 to Contractor VPN and close EX-01
+  2. Apply A.8.7 to Developer laptops and close EX-03
+  A change counts once it is in the files, with evidence
+
+Risk register
+  R-01 Customer data leak: the stated residual 5/25 has no proof behind it, the path is not proven closed
+  R-02 Payroll tampering: the stated residual 4/25 does not match the records, the path is open
+  R-03 Source code theft: the stated residual 4/25 does not match the records, the path is open
+
+Record notes
+  EX-06 (A.8.24) ran out on 2026-12-31 and was never closed
+  EV-02 (A.8.8) ends on 2027-02-05

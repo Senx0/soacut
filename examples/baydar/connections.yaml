@@ -1,0 +1,20 @@
+# كل وصلة طريقة عبور واحدة، وأي ضابط في guarded_by يكفي وحده لإيقافها | One connection is one way in, and any control in guarded_by stops it on its own
+- { id: C-01, from: internet, to: vpn-staff, how: { ar: دخول بحساب موظف مسروق, en: Signing in with a stolen staff account }, guarded_by: [A.8.5] }
+- { id: C-02, from: internet, to: vpn-contractors, how: { ar: دخول بحساب متعاقد مسروق, en: Signing in with a stolen contractor account }, guarded_by: [A.8.5] }
+- { id: C-03, from: internet, to: web-store, how: { ar: ثغرة معروفة في مكونات المتجر, en: A known flaw in the store's components }, guarded_by: [A.8.8] }
+- { id: C-04, from: internet, to: web-store, how: { ar: ثغرة في كود المتجر نفسه, en: A flaw in the store's own code }, guarded_by: [A.8.26] }
+- { id: C-05, from: internet, to: staff-laptops, how: { ar: موقع خبيث أثناء التصفح, en: A malicious site while browsing }, guarded_by: [A.8.7, A.8.23] }
+- { id: C-06, from: internet, to: dev-laptops, how: { ar: موقع خبيث أثناء التصفح, en: A malicious site while browsing }, guarded_by: [A.8.7, A.8.23] }
+- { id: C-07, from: vpn-contractors, to: legacy-server, how: { ar: اتصال مباشر داخل الشبكة, en: Direct access inside the network }, guarded_by: [A.8.22] }
+- { id: C-08, from: vpn-contractors, to: app-server, how: { ar: اتصال مباشر داخل الشبكة, en: Direct access inside the network }, guarded_by: [A.8.22] }
+- { id: C-09, from: web-store, to: app-server, how: { ar: اتصال خارج واجهة الطلبات, en: Traffic outside the orders interface }, guarded_by: [A.8.22] }
+- { id: C-10, from: app-server, to: customers-db, how: { ar: حساب التطبيق على قاعدة البيانات, en: The application's database account }, guarded_by: [A.8.3] }
+- { id: C-11, from: legacy-server, to: customers-db, how: { ar: حساب إداري قديم للتقارير, en: An old admin account used for reports }, guarded_by: [A.8.2] }
+- { id: C-12, from: legacy-server, to: payroll, how: { ar: حساب ترحيل ساعات العمل, en: The working hours export account }, guarded_by: [A.8.3] }
+- { id: C-13, from: dev-laptops, to: code-repo, how: { ar: جلسة مطور مفتوحة, en: A developer's open session }, guarded_by: [A.8.16] }
+- { id: C-14, from: dev-laptops, to: app-server, how: { ar: صلاحية نشر الإصدارات, en: Release permissions }, guarded_by: [A.8.22, A.8.31] }
+- { id: C-15, from: staff-laptops, to: payroll, how: { ar: دخول بحساب موارد بشرية, en: Signing in with an HR account }, guarded_by: [A.8.5] }
+- { id: C-16, from: vpn-staff, to: jump-host, how: { ar: دخول بحساب إداري, en: Signing in with an admin account }, guarded_by: [A.8.2, A.8.5] }
+- { id: C-17, from: jump-host, to: customers-db, how: { ar: حساب إداري على قاعدة البيانات, en: An admin account on the database }, guarded_by: [A.8.2] }
+- { id: C-18, from: jump-host, to: backups, how: { ar: حساب إداري على نظام النسخ, en: An admin account on the backup system }, guarded_by: [A.8.2] }
+- { id: C-19, from: legacy-server, to: backups, how: { ar: مسار إرسال النسخة, en: The backup upload route }, guarded_by: [A.8.22] }

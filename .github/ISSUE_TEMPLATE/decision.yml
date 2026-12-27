@@ -1,0 +1,25 @@
+name: I disagree with a decision
+description: A control in the wrong group, or a rule that does not match how audits or attacks really go
+labels: [question]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: Which control or rule?
+      placeholder: A.8.16, or the rule that an exception which ran out is still a gap
+    validations:
+      required: true
+  - type: textarea
+    id: instead
+    attributes:
+      label: What should SOACUT decide, and why?
+      description: One attack that the control would or would not stop says more than a definition. Please do not copy text from the ISO standard.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send it
+      options:
+        - label: There are no real company records in the text or in the pictures.
+          required: true

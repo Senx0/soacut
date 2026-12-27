@@ -1,0 +1,37 @@
+{
+  "name": "soacut",
+  "description": "Shows whether an attacker still has a path to your most important assets, from your own ISO 27001 records",
+  "license": "MIT",
+  "author": "Senx0 (https://github.com/Senx0)",
+  "repository": "github:Senx0/soacut",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "prestart": "node scripts/prestart.mjs",
+    "start": "node packages/cli/dist/soacut.mjs",
+    "dev": "npm run dev -w @soacut/web",
+    "build": "npm run build -w @soacut/web && npm run build -w @soacut/cli",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "images": "node scripts/images.mjs",
+    "look": "node scripts/look.mjs",
+    "soacut": "node packages/cli/dist/soacut.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

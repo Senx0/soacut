@@ -1,0 +1,30 @@
+/* Colours come from the original concept poster. */
+:root {
+  --paper: #f2f7f3; /* page background */
+  --ink: #10271e; /* main text */
+  --soft: #4a6156; /* secondary text */
+  --rule: #cbdad1; /* dividers */
+  --night: #0e2a20; /* dark drawing panel */
+  --wall: #147a55; /* walls, buttons, links */
+  --path: #ff6b3d; /* open path */
+  --on-path: #2a0d03; /* text on orange */
+  --doubt: #ffc94d; /* unproven, on dark */
+  --why: #ffc2ab; /* reason for a gap, on dark */
+  --open-text: #b5330a; /* the word Open, on light */
+  --doubt-text: #7a5200; /* the word Unproven, on light */
+  --closed-text: #0f6647; /* the word Closed, on light */
+  --line-closed: #4f7f6b; /* closed connections on the map */
+  --line-idle: #9db8ab; /* weak connections nobody reaches today */
+  --sheet: #ffffff; /* lists, tables, forms */
+  --tint: #e6f0e9; /* the chosen row */
+  --edge: #6b8579; /* field borders */
+  --hatch: repeating-linear-gradient(-45deg, #ffc94d 0 7px, #f3b62f 7px 14px); /* unproven, as a fill */
+  --radius: 10px;
+  --side: 16px; /* page margin */
+  --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+@media (min-width: 700px) {
+  :root {
+    --side: 32px;
+  }
+}

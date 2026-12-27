@@ -1,0 +1,22 @@
+name: SOACUT
+description: Fails a pull request when an ISMS change opens an attack path
+inputs:
+  folder:
+    description: Folder that holds the ISMS files
+    default: isms
+  fail-on:
+    description: 'Outside pull requests: open, unproven, or never'
+    default: open
+  base:
+    description: Commit to compare with. Empty means a plain check
+    default: ${{ github.event.pull_request.base.sha }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FOLDER: ${{ inputs.folder }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        BASE: ${{ inputs.base }}
+        SOACUT_HOME: ${{ github.action_path }}
+      run: bash "$SOACUT_HOME/scripts/action.sh"

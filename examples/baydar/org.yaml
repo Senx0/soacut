@@ -1,0 +1,8 @@
+# شركة وهمية بالكامل | A made-up company. Any likeness to a real one is unintended.
+name: { ar: بيدر للتجزئة (شركة وهمية), en: Baydar Retail (fictional) }
+scope: { ar: المتجر الإلكتروني وأنظمة الموظفين والسيرفرات التي تخدمه, en: The online store and the staff systems and servers behind it }
+as_of: 2027-01-15 # تاريخ ثابت للمثال فقط، لا تكتبه في شركة حقيقية | Fixed for this example only, leave it out for a real company
+entry_points:
+  - id: internet
+    name: { ar: الإنترنت, en: Internet }
+    description: { ar: أي مهاجم من خارج الشركة, en: Any attacker outside the company }

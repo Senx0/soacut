@@ -1,0 +1,12 @@
+- { id: vpn-staff, name: { ar: VPN الموظفين, en: Staff VPN }, type: network, owner: IT Manager, classification: internal }
+- { id: vpn-contractors, name: { ar: VPN المتعاقدين, en: Contractor VPN }, type: network, owner: IT Manager, classification: internal }
+- { id: web-store, name: { ar: المتجر الإلكتروني, en: Online store }, type: application, owner: Engineering Lead, classification: public }
+- { id: staff-laptops, name: { ar: أجهزة الموظفين, en: Staff laptops }, type: endpoint, owner: IT Manager, classification: internal }
+- { id: dev-laptops, name: { ar: أجهزة المطورين, en: Developer laptops }, type: endpoint, owner: Engineering Lead, classification: internal }
+- { id: app-server, name: { ar: سيرفر التطبيق, en: Application server }, type: server, owner: Engineering Lead, classification: confidential }
+- { id: legacy-server, name: { ar: السيرفر القديم, en: Legacy server }, type: server, owner: IT Manager, classification: confidential }
+- { id: jump-host, name: { ar: جهاز الإدارة, en: Admin jump host }, type: server, owner: IT Manager, classification: confidential }
+- { id: customers-db, name: { ar: بيانات العملاء, en: Customer data }, type: database, owner: Engineering Lead, classification: restricted, crown_jewel: true }
+- { id: payroll, name: { ar: نظام الرواتب, en: Payroll system }, type: application, owner: HR Manager, classification: restricted, crown_jewel: true }
+- { id: code-repo, name: { ar: مستودع الكود, en: Code repository }, type: service, owner: Engineering Lead, classification: confidential, crown_jewel: true }
+- { id: backups, name: { ar: النسخ الاحتياطية, en: Backups }, type: storage, owner: IT Manager, classification: restricted, crown_jewel: true }

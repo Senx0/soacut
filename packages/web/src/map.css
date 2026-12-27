@@ -1,0 +1,118 @@
+/* A map wider than the screen scrolls sideways inside its panel. The page itself never does. */
+.map {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.map-sheet {
+  position: relative;
+}
+.map-sheet svg {
+  position: absolute;
+  inset: 0;
+}
+.map-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 4px 8px;
+  border: 2px solid var(--line-closed);
+  border-radius: 8px;
+  background: #1d4636;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+/* Two lines at most. The full name is in the panel that opens. */
+.map-node > :first-child {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.map-node[data-target] {
+  padding-inline: 14px;
+  border-radius: 999px;
+}
+.map-node[data-reach='open'] {
+  border: 3px solid var(--path);
+}
+.map-node[data-reach='unproven'] {
+  border: 3px dashed var(--doubt);
+}
+.map-node[data-target][data-reach='open'] {
+  background: var(--path);
+  color: var(--on-path);
+}
+.map-node[data-start] {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+.map-node:hover {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.map-sheet path {
+  fill: none;
+}
+.map-sheet g {
+  transition: opacity 0.15s;
+}
+.map-sheet g[data-faded] {
+  opacity: 0.2;
+}
+/* A dark edge around every line, so a crossing reads as a bridge and not as a junction. */
+.map-under {
+  stroke: var(--night);
+  stroke-width: 9;
+}
+.map-line {
+  stroke: var(--line-closed);
+  stroke-width: 2;
+}
+.map-tip {
+  stroke: var(--line-closed);
+  stroke-width: 3;
+}
+[data-flow='open'] .map-line {
+  stroke: var(--path);
+  stroke-width: 5;
+}
+[data-flow='unproven'] .map-line {
+  stroke: var(--doubt);
+  stroke-width: 4;
+  stroke-dasharray: 9 6;
+}
+[data-flow='idle'] .map-line {
+  stroke: var(--line-idle);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 6;
+}
+[data-flow='open'] .map-tip {
+  fill: var(--path);
+  stroke: none;
+}
+[data-flow='unproven'] .map-tip {
+  fill: var(--doubt);
+  stroke: none;
+}
+[data-flow='idle'] .map-tip {
+  fill: var(--line-idle);
+  stroke: none;
+}
+.map-hint {
+  padding: 12px 20px 4px;
+  color: #b9cfc3;
+  font-size: 0.875rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-sheet g {
+    transition: none;
+  }
+}

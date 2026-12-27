@@ -1,0 +1,94 @@
+# الـSoA كاملاً، 93 ضابطاً. المطبّق جزئياً يُكتب implemented مع نطاق محدد | The full SoA, 93 controls. Partly applied means implemented with a limited scope
+- { id: A.5.1, status: implemented, scope: all, owner: CISO, why: { ar: سياسة معتمدة من الإدارة وتُراجع كل سنة, en: Approved by management and reviewed yearly } }
+- { id: A.5.2, status: implemented, scope: all, owner: CISO, why: { ar: جدول مسؤوليات لكل دور أمني, en: Responsibility table for every security role } }
+- { id: A.5.3, status: implemented, scope: all, owner: Finance Manager, why: { ar: من يطلب الدفع لا يعتمده, en: Whoever requests a payment cannot approve it } }
+- { id: A.5.4, status: implemented, scope: all, owner: CEO, why: { ar: المدراء مسؤولون عن التزام فرقهم, en: Managers answer for how their teams comply } }
+- { id: A.5.5, status: implemented, scope: all, owner: CISO, why: { ar: قائمة محدثة بجهات الاتصال الرسمية, en: Up-to-date list of official contacts } }
+- { id: A.5.6, status: implemented, scope: all, owner: CISO, why: { ar: اشتراك في مجموعات ونشرات أمنية, en: Membership in security groups and bulletins } }
+- { id: A.5.7, status: implemented, scope: all, owner: CISO, why: { ar: تنبيهات التهديدات تُراجع كل أسبوع, en: Threat alerts reviewed every week } }
+- { id: A.5.8, status: implemented, scope: all, owner: Engineering Lead, why: { ar: بند أمني في كل خطة مشروع, en: A security item in every project plan } }
+- { id: A.5.9, status: implemented, scope: all, owner: IT Manager, why: { ar: سجل الأصول في assets.yaml, en: Asset register kept in assets.yaml } }
+- { id: A.5.10, status: implemented, scope: all, owner: HR Manager, why: { ar: قواعد استخدام موقعة من الموظفين, en: Usage rules signed by staff } }
+- { id: A.5.11, status: implemented, scope: all, owner: HR Manager, why: { ar: قائمة استلام عند انتهاء العمل, en: Return checklist when someone leaves } }
+- { id: A.5.12, status: implemented, scope: all, owner: CISO, why: { ar: أربع درجات لتصنيف المعلومات, en: Four classification levels } }
+- { id: A.5.13, status: implemented, scope: all, owner: CISO, why: { ar: وسم الملفات حسب تصنيفها, en: Files labelled by classification } }
+- { id: A.5.14, status: implemented, scope: all, owner: IT Manager, why: { ar: الملفات الحساسة تُنقل عبر قناة مشفرة فقط, en: Sensitive files move over encrypted channels only } }
+- { id: A.5.15, status: implemented, scope: all, owner: CISO, why: { ar: الوصول حسب حاجة العمل, en: Access based on work need } }
+- { id: A.5.16, status: implemented, scope: all, owner: IT Manager, why: { ar: هوية واحدة لكل موظف, en: One identity per person } }
+- { id: A.5.17, status: implemented, scope: all, owner: IT Manager, why: { ar: مدير كلمات مرور إلزامي, en: Mandatory password manager } }
+- { id: A.5.18, status: implemented, scope: all, owner: IT Manager, why: { ar: مراجعة حقوق الوصول كل ستة أشهر, en: Access rights reviewed every six months } }
+- { id: A.5.19, status: implemented, scope: all, owner: Procurement Manager, why: { ar: تقييم أمني قبل اعتماد المورد, en: Security review before a supplier is approved } }
+- { id: A.5.20, status: implemented, scope: all, owner: Legal Counsel, why: { ar: بنود أمنية في عقود الموردين, en: Security clauses in supplier contracts } }
+- { id: A.5.21, status: implemented, scope: all, owner: Procurement Manager, why: { ar: فحص المكونات التقنية القادمة من الموردين, en: Checks on components bought from suppliers } }
+- { id: A.5.22, status: implemented, scope: all, owner: Procurement Manager, why: { ar: مراجعة أداء الموردين مرتين في السنة, en: Supplier performance reviewed twice a year } }
+- { id: A.5.23, status: implemented, scope: all, owner: IT Manager, why: { ar: إعداد أساسي موحد للخدمات السحابية, en: One baseline for all cloud services } }
+- { id: A.5.24, status: implemented, scope: all, owner: CISO, why: { ar: خطة حوادث معتمدة ومجرّبة, en: Approved and rehearsed incident plan } }
+- { id: A.5.25, status: implemented, scope: all, owner: CISO, why: { ar: معايير واضحة لاعتبار الحدث حادثاً, en: Clear rules for calling an event an incident } }
+- { id: A.5.26, status: implemented, scope: all, owner: CISO, why: { ar: فريق استجابة مناوب, en: On-call response team } }
+- { id: A.5.27, status: implemented, scope: all, owner: CISO, why: { ar: تقرير دروس بعد كل حادث, en: Lessons report after each incident } }
+- { id: A.5.28, status: implemented, scope: all, owner: CISO, why: { ar: طريقة موحدة لحفظ الأدلة الرقمية, en: One method for preserving digital evidence } }
+- { id: A.5.29, status: implemented, scope: all, owner: COO, why: { ar: الضوابط الأساسية تبقى تعمل وقت التعطل, en: Core controls stay on during disruption } }
+- { id: A.5.30, status: implemented, scope: all, owner: IT Manager, why: { ar: خطة تعافي تُجرّب كل سنة, en: Recovery plan tested yearly } }
+- { id: A.5.31, status: implemented, scope: all, owner: Legal Counsel, why: { ar: سجل بالأنظمة والعقود الملزمة, en: Register of binding laws and contracts } }
+- { id: A.5.32, status: implemented, scope: all, owner: Legal Counsel, why: { ar: جرد تراخيص البرامج, en: Software licence inventory } }
+- { id: A.5.33, status: implemented, scope: all, owner: Legal Counsel, why: { ar: مدة حفظ محددة لكل نوع سجل, en: Retention period set for each record type } }
+- { id: A.5.34, status: implemented, scope: all, owner: Legal Counsel, why: { ar: سياسة خصوصية ومسؤول بيانات شخصية, en: Privacy policy and a named data officer } }
+- { id: A.5.35, status: implemented, scope: all, owner: Internal Auditor, why: { ar: مراجعة مستقلة كل سنة, en: Independent review every year } }
+- { id: A.5.36, status: implemented, scope: all, owner: Internal Auditor, why: { ar: فحص التزام كل ربع سنة, en: Compliance check every quarter } }
+- { id: A.5.37, status: implemented, scope: all, owner: IT Manager, why: { ar: إجراءات تشغيل مكتوبة للأنظمة الأساسية, en: Written procedures for core systems } }
+- { id: A.6.1, status: implemented, scope: all, owner: HR Manager, why: { ar: تحقق من الخبرات والشهادات قبل التعيين, en: Experience and certificates checked before hiring } }
+- { id: A.6.2, status: implemented, scope: all, owner: HR Manager, why: { ar: التزامات أمنية في عقد العمل, en: Security duties in employment contracts } }
+- { id: A.6.3, status: implemented, scope: all, owner: HR Manager, why: { ar: تدريب عند التعيين ثم كل سنة, en: "Training on joining, then every year" } }
+- { id: A.6.4, status: implemented, scope: all, owner: HR Manager, why: { ar: لائحة جزاءات معلنة, en: Published disciplinary rules } }
+- { id: A.6.5, status: implemented, scope: all, owner: HR Manager, why: { ar: تذكير بالالتزامات عند انتهاء العمل, en: Duties restated when someone leaves } }
+- { id: A.6.6, status: implemented, scope: all, owner: Legal Counsel, why: { ar: اتفاقية سرية لكل موظف ومتعاقد, en: NDA for every employee and contractor } }
+- { id: A.6.7, status: implemented, scope: all, owner: IT Manager, why: { ar: العمل عن بعد عبر VPN فقط, en: Remote work through the VPN only } }
+- { id: A.6.8, status: implemented, scope: all, owner: CISO, why: { ar: زر إبلاغ في البريد وقناة مخصصة, en: Report button in mail and a dedicated channel } }
+- { id: A.7.1, status: implemented, scope: all, owner: Facilities Manager, why: { ar: مداخل محددة للمبنى, en: Fixed entrances to the building } }
+- { id: A.7.2, status: implemented, scope: all, owner: Facilities Manager, why: { ar: بطاقات دخول وسجل زوار, en: Entry cards and a visitor log } }
+- { id: A.7.3, status: implemented, scope: all, owner: Facilities Manager, why: { ar: غرفة السيرفر مقفلة, en: Server room kept locked } }
+- { id: A.7.4, status: implemented, scope: all, owner: Facilities Manager, why: { ar: كاميرات على المداخل وغرفة السيرفر, en: Cameras on entrances and the server room } }
+- { id: A.7.5, status: implemented, scope: all, owner: Facilities Manager, why: { ar: كاشف حريق وتسرب مياه, en: Fire and water leak detection } }
+- { id: A.7.6, status: not_applicable, scope: all, owner: Facilities Manager, why: { ar: لا توجد منطقة آمنة يعمل فيها موظفون, en: There is no staffed secure area } }
+- { id: A.7.7, status: implemented, scope: all, owner: HR Manager, why: { ar: الشاشة تقفل بعد خمس دقائق, en: Screens lock after five minutes } }
+- { id: A.7.8, status: implemented, scope: all, owner: Facilities Manager, why: { ar: السيرفرات في خزائن مرفوعة, en: Servers in raised racks } }
+- { id: A.7.9, status: implemented, scope: all, owner: IT Manager, why: { ar: تشفير كامل للأجهزة المحمولة, en: Full disk encryption on laptops } }
+- { id: A.7.10, status: implemented, scope: all, owner: IT Manager, why: { ar: منع وسائط USB غير المعتمدة, en: Unapproved USB media blocked } }
+- { id: A.7.11, status: implemented, scope: all, owner: Facilities Manager, why: { ar: بطاريات احتياطية لغرفة السيرفر, en: Battery backup for the server room } }
+- { id: A.7.12, status: implemented, scope: all, owner: Facilities Manager, why: { ar: كابلات الشبكة في مسارات مغلقة, en: Network cables in closed conduits } }
+- { id: A.7.13, status: implemented, scope: all, owner: Facilities Manager, why: { ar: جدول صيانة سنوي, en: Yearly maintenance schedule } }
+- { id: A.7.14, status: implemented, scope: all, owner: IT Manager, why: { ar: مسح آمن وشهادة إتلاف, en: Secure wipe and destruction certificate } }
+- { id: A.8.1, status: implemented, scope: [staff-laptops, dev-laptops], owner: IT Manager, why: { ar: إعداد موحد وتحديث تلقائي للأجهزة, en: Standard build with automatic updates } }
+- { id: A.8.2, status: implemented, scope: [customers-db, jump-host, backups], owner: IT Manager, why: { ar: حسابات إدارية منفصلة تُراجع مرتين في السنة, en: "Separate admin accounts, reviewed twice a year" } }
+- { id: A.8.3, status: implemented, scope: [customers-db, app-server], owner: Engineering Lead, why: { ar: البيانات محصورة بحسابات التطبيق, en: Data limited to application accounts } }
+- { id: A.8.4, status: implemented, scope: [code-repo], owner: Engineering Lead, why: { ar: فروع محمية ومراجعة إلزامية للكود, en: Protected branches and mandatory review } }
+- { id: A.8.5, status: implemented, scope: [vpn-staff, vpn-contractors, jump-host, payroll, code-repo], owner: IT Manager, why: { ar: MFA لكل دخول عن بعد وللأنظمة الحساسة, en: MFA on all remote access and sensitive systems } }
+- { id: A.8.6, status: implemented, scope: all, owner: IT Manager, why: { ar: متابعة السعة كل شهر, en: Capacity checked every month } }
+- { id: A.8.7, status: implemented, scope: [staff-laptops, dev-laptops], owner: IT Manager, why: { ar: EDR على أجهزة العمل, en: EDR on work devices } }
+- { id: A.8.8, status: implemented, scope: [web-store, app-server], owner: IT Manager, why: { ar: فحص شهري وترقيع الحرج خلال سبعة أيام, en: "Monthly scans, critical patches within seven days" } }
+- { id: A.8.9, status: implemented, scope: all, owner: IT Manager, why: { ar: إعدادات أساسية موثقة, en: Documented baselines } }
+- { id: A.8.10, status: implemented, scope: all, owner: Legal Counsel, why: { ar: حذف البيانات بعد مدة حفظها, en: Data deleted after its retention period } }
+- { id: A.8.11, status: implemented, scope: all, owner: Engineering Lead, why: { ar: إخفاء أرقام العملاء في التقارير, en: Customer numbers masked in reports } }
+- { id: A.8.12, status: implemented, scope: all, owner: CISO, why: { ar: منع إرسال ملفات العملاء خارج الشركة, en: Customer files blocked from leaving the company } }
+- { id: A.8.13, status: implemented, scope: all, owner: IT Manager, why: { ar: نسخ يومي واختبار استرجاع كل شهر, en: Daily backups and a monthly restore test } }
+- { id: A.8.14, status: implemented, scope: all, owner: IT Manager, why: { ar: المتجر يعمل من منطقتين, en: The store runs in two zones } }
+- { id: A.8.15, status: implemented, scope: all, owner: IT Manager, why: { ar: سجلات مركزية لسنة كاملة, en: Central logs kept for one year } }
+- { id: A.8.16, status: implemented, scope: [code-repo, backups, web-store], owner: CISO, why: { ar: مراقبة على مدار الساعة ورد خلال ساعة, en: "Round-the-clock monitoring, response within one hour" }, response_target_minutes: 60 }
+- { id: A.8.17, status: implemented, scope: all, owner: IT Manager, why: { ar: مصدر وقت واحد لكل الأنظمة, en: One time source for all systems } }
+- { id: A.8.18, status: implemented, scope: all, owner: IT Manager, why: { ar: أدوات الإدارة محصورة بجهاز الإدارة, en: Admin tools limited to the jump host } }
+- { id: A.8.19, status: implemented, scope: all, owner: IT Manager, why: { ar: التثبيت من القائمة المعتمدة فقط, en: Installs from the approved list only } }
+- { id: A.8.20, status: implemented, scope: all, owner: IT Manager, why: { ar: جدار حماية تُراجع قواعده كل ربع سنة, en: Firewall rules reviewed every quarter } }
+- { id: A.8.21, status: implemented, scope: all, owner: IT Manager, why: { ar: اتفاقية خدمة مع مزود الشبكة, en: Service agreement with the network provider } }
+- { id: A.8.22, status: implemented, scope: [app-server, legacy-server, backups], owner: IT Manager, why: { ar: شبكات منفصلة للمستخدمين والسيرفرات, en: Separate networks for users and servers } }
+- { id: A.8.23, status: implemented, scope: [staff-laptops], owner: IT Manager, why: { ar: حجب المواقع الخبيثة, en: Malicious sites blocked } }
+- { id: A.8.24, status: implemented, scope: all, owner: IT Manager, why: { ar: تشفير البيانات أثناء النقل والحفظ, en: Data encrypted in transit and at rest } }
+- { id: A.8.25, status: implemented, scope: all, owner: Engineering Lead, why: { ar: خطوات أمنية داخل دورة التطوير, en: Security steps inside the development cycle } }
+- { id: A.8.26, status: implemented, scope: [web-store], owner: Engineering Lead, why: { ar: WAF ومتطلبات أمنية لكل ميزة, en: WAF and security requirements for each feature } }
+- { id: A.8.27, status: implemented, scope: all, owner: Engineering Lead, why: { ar: مبادئ تصميم آمن معتمدة, en: Agreed secure design principles } }
+- { id: A.8.28, status: implemented, scope: all, owner: Engineering Lead, why: { ar: قواعد كتابة آمنة وفحص آلي, en: Secure coding rules with automatic checks } }
+- { id: A.8.29, status: implemented, scope: all, owner: Engineering Lead, why: { ar: اختبار اختراق قبل كل إطلاق كبير, en: Penetration test before each major release } }
+- { id: A.8.30, status: not_applicable, scope: all, owner: Engineering Lead, why: { ar: التطوير داخلي بالكامل, en: All development is in-house } }
+- { id: A.8.31, status: implemented, scope: [app-server], owner: Engineering Lead, why: { ar: بيئات منفصلة للتطوير والإنتاج, en: Separate development and production } }
+- { id: A.8.32, status: implemented, scope: all, owner: Engineering Lead, why: { ar: كل تغيير له طلب وموافقة, en: Every change has a request and an approval } }
+- { id: A.8.33, status: implemented, scope: all, owner: Engineering Lead, why: { ar: بيانات الاختبار مولّدة وليست حقيقية, en: "Test data is generated, never real" } }
+- { id: A.8.34, status: implemented, scope: all, owner: Internal Auditor, why: { ar: التدقيق بحسابات قراءة فقط, en: Audits use read-only accounts } }

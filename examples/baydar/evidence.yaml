@@ -1,0 +1,106 @@
+- id: EV-01
+  control: A.8.5
+  assets: [vpn-staff, jump-host, payroll]
+  type: { ar: تصدير إعدادات MFA, en: MFA settings export }
+  collected_on: 2026-12-01
+  valid_until: 2027-05-31
+  result: pass
+  location: evidence/2026-12/mfa-settings.json
+- id: EV-02
+  control: A.8.8
+  assets: [web-store, app-server]
+  type: { ar: تقرير فحص الثغرات الشهري, en: Monthly vulnerability scan }
+  collected_on: 2027-01-05
+  valid_until: 2027-02-05
+  result: pass
+  location: evidence/2027-01/vulnerability-scan.pdf
+- id: EV-03
+  control: A.8.26
+  assets: [web-store]
+  type: { ar: اختبار اختراق المتجر, en: Store penetration test }
+  collected_on: 2026-09-10
+  valid_until: 2027-03-10
+  result: fail
+  location: evidence/2026-09/pentest-report.pdf
+- id: EV-04
+  control: A.8.26
+  assets: [web-store]
+  type: { ar: إعادة اختبار الاختراق, en: Penetration retest }
+  collected_on: 2026-10-15
+  valid_until: 2027-06-30
+  result: pass
+  location: evidence/2026-10/pentest-retest.pdf
+- id: EV-05
+  control: A.8.7
+  assets: [staff-laptops]
+  type: { ar: تقرير تغطية EDR, en: EDR coverage report }
+  collected_on: 2026-12-20
+  valid_until: 2027-06-20
+  result: pass
+  location: evidence/2026-12/edr-coverage.csv
+- id: EV-06
+  control: A.8.23
+  assets: [staff-laptops]
+  type: { ar: إعدادات تصفية الويب, en: Web filter settings }
+  collected_on: 2026-12-20
+  valid_until: 2027-06-20
+  result: pass
+  location: evidence/2026-12/web-filter.png
+- id: EV-07
+  control: A.8.22
+  assets: [app-server]
+  type: { ar: اختبار عزل الشبكة, en: Network isolation test }
+  collected_on: 2026-09-15
+  valid_until: 2027-03-15
+  result: pass
+  location: evidence/2026-09/segmentation-test.pdf
+- id: EV-08
+  control: A.8.3
+  assets: [customers-db, app-server]
+  type: { ar: مراجعة صلاحيات قاعدة البيانات, en: Database permission review }
+  collected_on: 2026-12-10
+  valid_until: 2027-06-10
+  result: pass
+  location: evidence/2026-12/db-grants.sql
+- id: EV-09
+  control: A.8.2
+  assets: [customers-db]
+  type: { ar: مراجعة الحسابات الإدارية, en: Admin account review }
+  collected_on: 2026-06-30
+  valid_until: 2026-12-31
+  result: pass
+  location: evidence/2026-06/admin-review.xlsx
+- id: EV-10
+  control: A.8.2
+  assets: [jump-host, backups]
+  type: { ar: مراجعة الحسابات الإدارية, en: Admin account review }
+  collected_on: 2026-12-15
+  valid_until: 2027-06-15
+  result: pass
+  location: evidence/2026-12/admin-review.xlsx
+- id: EV-11
+  control: A.8.16
+  assets: [code-repo]
+  type: { ar: تمرين استجابة, en: Response drill }
+  collected_on: 2026-11-20
+  valid_until: 2027-05-20
+  result: pass
+  location: evidence/2026-11/drill-code-repo.md
+  measured_response_minutes: 540
+- id: EV-12
+  control: A.8.16
+  assets: [backups]
+  type: { ar: تمرين استجابة, en: Response drill }
+  collected_on: 2026-10-31
+  valid_until: 2027-04-30
+  result: pass
+  location: evidence/2026-10/drill-backups.md
+  measured_response_minutes: 40
+- id: EV-13
+  control: A.8.31
+  assets: [app-server]
+  type: { ar: إعدادات خط النشر, en: Release pipeline settings }
+  collected_on: 2026-11-30
+  valid_until: 2027-05-31
+  result: pass
+  location: evidence/2026-11/pipeline.yml

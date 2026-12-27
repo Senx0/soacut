@@ -1,0 +1,44 @@
+- id: EX-01
+  control: A.8.5
+  assets: [vpn-contractors]
+  reason: { ar: أجهزة المتعاقدين لا تدعم تطبيق التحقق الحالي, en: Contractor devices cannot run the current authenticator app }
+  approved_by: CISO
+  approved_on: 2026-10-01
+  expires_on: 2027-03-31
+- id: EX-02
+  control: A.8.22
+  assets: [legacy-server]
+  reason: { ar: نظام المخزون القديم يتعطل إذا انعزل, en: The old inventory system fails when isolated }
+  approved_by: IT Manager
+  approved_on: 2026-07-01
+  expires_on: 2027-06-30
+- id: EX-03
+  control: A.8.7
+  assets: [dev-laptops]
+  reason: { ar: EDR يبطئ بناء الكود, en: EDR slows down builds }
+  approved_by: Engineering Lead
+  approved_on: 2026-11-10
+  expires_on: 2027-02-10
+- id: EX-04
+  control: A.8.22
+  assets: [backups]
+  reason: { ar: السيرفر القديم يرسل نسخته مباشرة, en: The legacy server sends its backup directly }
+  approved_by: CISO
+  approved_on: 2026-10-20
+  expires_on: 2027-04-30
+  compensating: [A.8.16]
+- id: EX-05
+  control: A.8.5
+  assets: [payroll]
+  reason: { ar: ترقية نظام الرواتب, en: Payroll system upgrade }
+  approved_by: CISO
+  approved_on: 2026-03-01
+  expires_on: 2026-06-30
+  closed_on: 2026-06-15
+- id: EX-06
+  control: A.8.24
+  assets: [legacy-server]
+  reason: { ar: النظام القديم لا يدعم تشفير القرص, en: The old system has no disk encryption }
+  approved_by: IT Manager
+  approved_on: 2026-06-01
+  expires_on: 2026-12-31

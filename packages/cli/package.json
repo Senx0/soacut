@@ -1,0 +1,19 @@
+{
+  "name": "@soacut/cli",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "soacut": "./dist/soacut.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@soacut/core": "1.0.0"
+  },
+  "files": [
+    "dist"
+  ]
+}

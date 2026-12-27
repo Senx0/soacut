@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false # every system shows its own result, even when another one fails
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 24, browser: true }
+          - { os: ubuntu-latest, node: 22.12.0 } # the oldest version we promise
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 24 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - if: matrix.browser
+        run: npx playwright install --with-deps chromium
+      - if: matrix.browser
+        run: npm run e2e
+  isms:
+    name: ISMS paths
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: ./
+        with:
+          folder: examples/baydar
+          fail-on: never # the fictional company has open paths on purpose, and pull requests are compared anyway
