@@ -1,15 +1,18 @@
 import { GLOSSARY } from '@soacut/core'
 import { useSite } from '../store.tsx'
+import { ReportMenu, SaveMenu } from '../parts/Actions.tsx'
+import { Problems, Troubles } from '../parts/Attach.tsx'
 import { FixList, Plan } from '../parts/FixList.tsx'
-import { Problems } from '../parts/OpenFiles.tsx'
 import { Code, Rich, showDrawing, StatusWord } from '../parts/ui.tsx'
+import { pageLink } from '../route.ts'
 import { Walls } from '../Walls.tsx'
 
 const LEVELS = ['holds', 'unproven', 'fails'] as const
 
 /** What the SoA says, what the records show, and how to cut the path. */
 export function Results() {
-  const { d, s, go, dispatch, state, warnings } = useSite(),
+  const { d, s, go, dispatch, state, company, warnings } = useSite(),
+    own = state.route.page === 'company',
     { now, target, targetPlan, targets, t } = d
   const count = (status: string) => targets.filter((x) => x.status === status).length,
     open = state.panel?.type === 'guard' ? state.panel.guard : null,
@@ -21,6 +24,20 @@ export function Results() {
           <span>{t.says(now.soa.percent)}</span> <span>{t.truth(count('open'), count('unproven'))}</span>
         </h1>
         <p>{s.results.intro}</p>
+        <div className="buttons">
+          <ReportMenu />
+          {own && (
+            <>
+              <a className="button" href={pageLink('company', 'data', 'org')}>
+                {s.actions.edit}
+              </a>
+              {company.source !== 'folder' && <SaveMenu />}
+              <a className="button" href={pageLink('company', 'start')}>
+                {s.actions.other}
+              </a>
+            </>
+          )}
+        </div>
         <details className="words">
           <summary>{s.results.words}</summary>
           <dl>
@@ -178,7 +195,11 @@ export function Results() {
         {warnings.length > 0 && (
           <section>
             <h2>{s.results.warnings}</h2>
-            <Problems problems={warnings} lang={state.lang} s={s} />
+            {company.tables ? (
+              <Troubles troubles={company.troubles ?? []} tables={company.tables} origins={company.origins} links />
+            ) : (
+              <Problems problems={warnings} bundle={company.bundle} lang={state.lang} s={s} />
+            )}
           </section>
         )}
       </div>

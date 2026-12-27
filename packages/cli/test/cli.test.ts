@@ -145,6 +145,9 @@ describe('the terminal tool', () => {
       expect(isms._folder).toBe(SAMPLE)
       expect(isms['org.yaml']).toContain('Baydar')
       expect((await get('/')).code).toBe(200)
+      // The fictional company stays within reach next to your own.
+      const example = JSON.parse((await get('/example.json')).body)
+      expect([example['org.yaml'].includes('Baydar'), example._folder]).toEqual([true, undefined])
       expect((await get('/isms.json', { host: 'evil.example' })).code).toBe(403)
       expect((await get('/..%2f..%2fpackage.json')).code).toBe(404)
       expect((await get('/', {}, 'POST')).code).toBe(405)

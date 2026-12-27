@@ -1,0 +1,218 @@
+/* The front page. It is read once, from top to bottom, so every part of it says one thing. */
+.home {
+  display: grid;
+  gap: 64px;
+  padding-block: 32px 64px;
+}
+.home h2 {
+  font-size: 1.5rem;
+}
+.hello {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+.hello .buttons {
+  justify-content: center;
+}
+.does {
+  max-width: 40em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* The name reads across in its big letters, and down in the word that each letter stands for. */
+.name {
+  display: grid;
+  gap: 24px;
+}
+.letters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  direction: ltr;
+}
+.letters span {
+  display: grid;
+  gap: 4px;
+  color: var(--soft);
+  line-height: 1.4;
+}
+.letters b {
+  color: var(--ink);
+  font-size: clamp(1.75rem, 1.25rem + 2.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.meaning {
+  max-width: 22em;
+  margin: 12px auto 0;
+  padding-block-start: 12px;
+  border-top: 2px solid var(--wall);
+  text-wrap: balance;
+}
+
+.idea {
+  padding-block: 48px;
+  background: var(--sheet);
+  border-block: 1px solid var(--rule);
+}
+.idea p {
+  max-width: 40em;
+  font-size: 1.25rem;
+}
+.idea p + p {
+  margin-block-start: 12px;
+  font-weight: 600;
+}
+
+/* What is written, what is true, and the drawing of the difference. */
+.showcase {
+  display: grid;
+  gap: 24px;
+}
+.versus {
+  display: grid;
+  gap: 16px;
+}
+.versus > div {
+  padding-inline-start: 16px;
+  border-inline-start: 4px solid var(--edge);
+}
+.versus > div[data-status='open'] {
+  border-inline-start-color: var(--path);
+}
+.versus dt {
+  color: var(--soft);
+}
+.versus dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.versus .mark {
+  width: 42px;
+  height: 24px;
+  margin-inline-end: 12px;
+  vertical-align: -3px;
+}
+.showcase-more {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.showcase-more > p {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.how ol {
+  display: grid;
+  gap: 24px;
+}
+.how li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 16px;
+}
+.how h3 {
+  font-size: 1.25rem;
+}
+.how li p {
+  grid-column: 2;
+  max-width: 44em;
+  color: var(--soft);
+}
+.when li {
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+}
+.when li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.ready {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.home .ready h2 {
+  margin: 0;
+}
+.ready .small {
+  max-width: 44em;
+  text-wrap: balance;
+}
+
+@media (max-width: 699px) {
+  .home {
+    gap: 48px;
+    padding-block-start: 24px;
+  }
+  .hello {
+    gap: 20px;
+  }
+  .hello > img {
+    width: 48px;
+    height: 48px;
+  }
+  .name {
+    gap: 16px;
+  }
+  .letters span,
+  .meaning {
+    font-size: 0.875rem;
+  }
+  .meaning {
+    margin-block-start: 8px;
+    padding-block-start: 8px;
+  }
+  .hello .buttons,
+  .hello .button {
+    width: 100%;
+  }
+}
+@media (min-width: 700px) {
+  .name {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    direction: ltr;
+  }
+  .letters span {
+    min-width: 7.5rem;
+  }
+  .meaning {
+    max-width: none;
+  }
+}
+[dir='rtl'] .meaning {
+  direction: rtl;
+}
+/* From here on every part has the same two columns: what it is about, and the thing itself. */
+@media (min-width: 1000px) {
+  .home {
+    gap: 72px;
+    padding-block-start: 48px;
+  }
+  .home-part {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+  }
+  .showcase {
+    grid-template: 'text drawing' auto 'more drawing' 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px 48px;
+  }
+  .showcase-text {
+    grid-area: text;
+  }
+  .showcase-drawing {
+    grid-area: drawing;
+  }
+  .showcase-more {
+    grid-area: more;
+    align-self: start;
+  }
+}

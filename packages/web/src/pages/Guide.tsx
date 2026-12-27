@@ -1,16 +1,18 @@
-import { FILES, say } from '@soacut/core'
+import { FILES, say, SHEETS } from '@soacut/core'
 import { GUIDE } from '../guide.ts'
 import { Code } from '../parts/ui.tsx'
-import { writeRoute } from '../route.ts'
-import { useSite } from '../store.tsx'
+import { pageLink } from '../route.ts'
+import { useApp } from '../store.tsx'
 
 /** How to build an ISMS, in order, with the file or command that stands for each step. */
 export function Guide() {
-  const { s, state } = useSite(),
-    { lang, route } = state
-  const link = (name: string) => {
+  const { s, state } = useApp(),
+    { lang, company } = state,
+    page = company?.loaded.model ? 'company' : 'example'
+  /** A file goes by the name of its table on this site, and that leads to its records. */
+  const table = (name: string) => {
     const tab = FILES.find((f) => `${f}.yaml` === name)
-    return tab ? <a href={writeRoute({ ...route, page: 'records', tab })}>{name}</a> : name
+    return tab && <a href={pageLink(page, 'records', tab)}>{SHEETS[tab].title[lang]}</a>
   }
   return (
     <>
@@ -47,7 +49,7 @@ export function Guide() {
                     <ul className="plain">
                       {step.here.map((name) => (
                         <li key={name}>
-                          <Code>{link(name)}</Code>
+                          {table(name)} <Code>{name}</Code>
                         </li>
                       ))}
                     </ul>

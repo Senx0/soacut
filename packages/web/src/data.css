@@ -1,0 +1,328 @@
+/* Giving SOACUT a company: the page of choices, and the forms. */
+
+/* ---------- The choices ---------- */
+.choices {
+  display: grid;
+  gap: 32px;
+}
+.choice {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 16px;
+}
+.choice > h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.choice > .field,
+.choice > .drop,
+.choice > .attach-problems {
+  width: 100%;
+}
+.choice[data-first] {
+  padding: 24px 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips legend {
+  margin-block-end: 8px;
+  padding: 0;
+  font-weight: 500;
+}
+.chips label {
+  position: relative;
+  cursor: pointer;
+}
+.chips input {
+  position: absolute;
+  opacity: 0;
+}
+.chips span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
+  background: var(--sheet);
+}
+.chips span:hover {
+  background: var(--tint);
+}
+.chips input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.chips input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.choice .drop {
+  justify-items: center;
+}
+.attach-problems:empty {
+  display: none;
+}
+.current p + p {
+  margin-block-start: 4px;
+}
+.current .buttons {
+  margin-block-start: 12px;
+}
+
+/* ---------- The steps ---------- */
+.step-number {
+  margin-inline-end: 8px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.steps a[aria-current] .step-number {
+  color: inherit;
+}
+.step-left {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-inline-start: 8px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--doubt);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.lead > .small {
+  margin: 0;
+}
+.step {
+  display: grid;
+  gap: 32px;
+}
+.step > section > p {
+  max-width: 68ch;
+  margin-block-end: 16px;
+  color: var(--soft);
+}
+.step > section > .button {
+  margin-block-start: 16px;
+}
+.step-ends {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-start: 24px;
+  border-top: 1px solid var(--rule);
+}
+.step-ends .main {
+  margin-inline-start: auto;
+}
+.keep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.keep > p {
+  flex: 1 1 280px;
+  margin: 0 !important;
+}
+
+/* ---------- Records ---------- */
+.records {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+.records > li + li {
+  border-top: 1px solid var(--rule);
+}
+.records > li:first-child {
+  border-start-start-radius: 9px;
+  border-start-end-radius: 9px;
+}
+.records > li:last-child {
+  border-end-start-radius: 9px;
+  border-end-end-radius: 9px;
+}
+.records.only {
+  padding: 16px;
+}
+.record-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 8px 16px;
+}
+.record[data-open] {
+  background: var(--paper);
+}
+.record-name {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.record-name b {
+  font-weight: 600;
+}
+.record-name .tag {
+  margin-inline-start: 8px;
+}
+.record-name small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.record-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.record-status > select {
+  min-height: 44px;
+  padding-inline-start: 14px;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
+}
+.record-top > .link {
+  justify-content: end;
+  min-width: 2.5rem;
+  margin-inline-start: auto;
+}
+.record-form {
+  padding: 8px 16px 16px;
+}
+.records.only .record-form {
+  padding: 0;
+}
+.record > .remove {
+  margin: 0 16px 8px;
+  color: var(--open-text);
+}
+
+/* ---------- Cells ---------- */
+.cells {
+  display: grid;
+  gap: 16px 24px;
+}
+.cell {
+  align-content: start;
+}
+.cell textarea {
+  min-height: 72px;
+  resize: vertical;
+  line-height: 1.6;
+  field-sizing: content; /* as tall as what is written in it, where the browser can */
+}
+.cell small {
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.cell legend {
+  padding: 0;
+  font-weight: 500;
+}
+.cell .check {
+  font-weight: 500;
+}
+.record .missing,
+.cell .missing {
+  color: var(--doubt-text);
+}
+.cell .wrong {
+  color: var(--open-text);
+  font-weight: 600;
+}
+.cell [aria-invalid='true'] {
+  border-color: var(--doubt-text);
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.checks .check {
+  font-weight: 400;
+}
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.picked li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-start: 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  font-weight: 400;
+}
+.picked button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.picked path {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.record-form details {
+  margin-block-start: 8px;
+}
+.themes {
+  border-block-end: 1px solid var(--rule);
+}
+.themes details {
+  border-top: 1px solid var(--rule);
+}
+.themes .records {
+  margin-block-end: 16px;
+}
+.undo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 0;
+}
+
+@media (min-width: 700px) {
+  .cells {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cell.wide,
+  .cell:has(textarea) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1000px) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .choice[data-first] {
+    padding: 32px;
+  }
+  .choice:not([data-first]) {
+    padding: 16px 33px 0;
+  }
+}

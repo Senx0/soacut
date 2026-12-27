@@ -5,6 +5,10 @@
 <h1 align="center">Your SoA says 100%. Can an attacker still get in?</h1>
 
 <p align="center">
+  <b>S</b>tatement <b>O</b>f <b>A</b>pplicability: <b>C</b>ontrols <b>U</b>nder <b>T</b>est
+</p>
+
+<p align="center">
   <b>SOACUT tests whether a Statement of Applicability is telling the truth.</b><br>
   It reads the records you already keep for ISO/IEC 27001, walks in the way an attacker would, and shows the path that is still open, the records that opened it, and the fewest changes that cut it.
 </p>
@@ -102,11 +106,13 @@ For each of the assets that matter most to you, three answers:
 | run an ISMS, an information security management system | find the record that opens a path before an auditor or an attacker does, and know which change to make first |
 | are asked to approve an exception | see what it opens before you sign it |
 | audit | take your samples from the paths that are open, not at random |
-| are learning ISO 27001 | take apart the complete ISMS of a fictional company, follow a guide of 15 steps, and fill in an empty template |
+| are learning ISO 27001 | take apart the complete ISMS of a fictional company, follow a guide of 15 steps, and start your own from a ready-made template |
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 22.12 or newer and [Git](https://git-scm.com). There is no account, no database, and no key.
+**With nothing to install:** open the [website](https://senx0.github.io/soacut/?lang=en) and press **Test your company**. You can [fill in or attach your records](#give-it-your-company) there, and they never leave your browser.
+
+**On your own computer,** with the terminal menu and the commands, you need [Node.js](https://nodejs.org) 22.12 or newer and [Git](https://git-scm.com). There is no account, no database, and no key.
 
 ```sh
 git clone https://github.com/Senx0/soacut.git
@@ -189,12 +195,43 @@ npm unlink -g @soacut/cli
 
 ## The website
 
+It is [online](https://senx0.github.io/soacut/?lang=en), with nothing to install. The same site also runs on your own computer:
+
 ```sh
 npm run dev              # the fictional company
 soacut ui my-company     # your own files, on this computer only
 ```
 
 It opens in Arabic the first time. Press **English** at the top, and it remembers.
+
+![The front page of the website: the logo, the six letters of the name with the word that each one stands for, one sentence on what the tool does, and two buttons, Test your company and See an example.](docs/images/home-en.png)
+
+| Page | What it is for |
+|---|---|
+| **Home** | What the name means, what the tool does, one example, and where to start |
+| **Example** | The finished result of the fictional company, to see what you will get |
+| **Your company** | Your own data, and your own result |
+| **ISMS guide** | How to build an ISMS in 15 steps, each with the file it fills |
+
+### Give it your company
+
+![The page that starts your own company: make your files on the site, attach files, download a template, or download the example report.](docs/images/company-en.png)
+
+| If you have | Do this |
+|---|---|
+| no files yet | **Make your files here.** Pick what is closest to you: an online store, a clinic, an office, a software company, or a school. It comes with its usual systems, the ways between them, and all 93 controls of Annex A. Change what differs. |
+| records in Excel or Word | **Attach your files.** Excel, Word, CSV, JSON, YAML, a whole folder, or one zip. If something is wrong, the page names the sheet and the row, and offers to fix it with you there. |
+| someone else who fills them in | **Download a template.** The ready-made companies, the full fictional one, or an empty one, each in all five formats and in both languages. The Excel file has a page of instructions and a list to choose from wherever there is a choice. |
+
+Filling in takes seven steps, one for each file. The cells offer the assets and controls that you already have, so there is no code to remember. The bar at the end counts the cells that are left, and once there are none it shows the result, which follows every change.
+
+![The third step of filling in a company: a connection from the internet to the store website, chosen from lists, with the control that stops it. A bar at the end says: the result now, open 3.](docs/images/data-en.png)
+
+What you write is kept through a refresh and gone when you close the tab, so **save the files** before you leave. Every format that the site saves can be attached again another day.
+
+### Read the result
+
+The example and your own company have the same pages. **Results** is the picture near the top of this README. It goes on with the plan that closes every target, and with the risk scores that do not match the records.
 
 <table>
   <tr>
@@ -207,13 +244,10 @@ It opens in Arabic the first time. Press **English** at the top, and it remember
   </tr>
 </table>
 
-**Results** is the picture near the top of this page. It goes on with the plan that closes every target, and with the risk scores that do not match the records. **ISMS guide** walks through building an ISMS in 15 steps, each with the file it fills.
-
 - **Press any wall** to read the five questions behind it, and the file and line that decided it. **Press any box** on the map for its asset.
-- **Open your own files** from the Files menu: a folder, the seven files, or one zip. They stay inside your browser, even on the live demo, and are gone when you close the page.
+- **Take it with you.** The report comes as a Word file, as PDF, or as Markdown. Any page can be printed too: each one comes out tidy on A4.
 - **Edit and come back.** Under `soacut ui`, the page picks up your changes by itself when you return to it.
-- **Share a result as a link.** The address keeps the page, the target, and the date. It never holds your files or what you tried.
-- **Take it with you.** Download the report as Markdown, or print any page: each one comes out tidy on A4.
+- **Share a view of the example as a link.** The address keeps the page, the target, and the date. It never holds your data or what you tried.
 - **Reach all of it from the keyboard.** A status is always a word, a shape, and a colour, never a colour alone.
 - **Host it anywhere.** After `npm run build`, `packages/web/dist` is a folder of static files with no server behind it.
 
@@ -245,7 +279,7 @@ BETTER  Payroll system: OPEN -> CLOSED
 No change: Code repository
 ```
 
-One change, and three of the four targets are better off. Your files are never touched. When you do approve an exception, the menu and the website hand you the finished record to paste into `exceptions.yaml`.
+One change, and three of the four targets are better off. Your files are never touched. When you do approve an exception, the menu hands you the finished record to paste into `exceptions.yaml`. The website does the same, or adds it to the company that you are filling in there.
 
 ## Every command
 
@@ -391,6 +425,8 @@ The JSON holds the full analysis: every target with its path and plans, the stat
 ## Your own company
 
 Start with one target and the few ways that lead to it. You can have a first honest answer today, long before the picture is complete.
+
+On the website you can do all of it [without writing a file by hand](#give-it-your-company). This part is about the files themselves: for the terminal, for Git, and for pull requests.
 
 ```console
 $ soacut init my-company
@@ -616,6 +652,7 @@ Nothing.
 
 - The engine has no network code. The commands and the menu read your files from the disk and never write to them.
 - The website asks for nothing outside its own address: no analytics, no external fonts, no external scripts. The built version carries a content security policy that has the browser enforce it.
+- What you fill in or attach on the website stays in that browser tab. A refresh keeps what you filled in, and closing the tab removes it, unless you have the browser reopen that tab.
 - `soacut ui` listens on `127.0.0.1` only, is read-only, and refuses requests made under any other host name, so a page you visit cannot reach your files through it.
 - The menu keeps one small file with your language and the last folder you opened. Nothing from your records goes into it.
 
@@ -633,6 +670,15 @@ Nothing.
 | **SOACUT** | the records, read together as a path | whether what you wrote down still leaves a way in |
 
 ## Questions
+
+<details>
+<summary><b>Do I have to write YAML?</b></summary>
+
+<br>
+
+No. On the website you fill in forms, or a template in Excel or Word, and it writes the seven files for you. Download them as YAML on the day you want them in Git, in the terminal, or in a pull request.
+
+</details>
 
 <details>
 <summary><b>Why is one control enough to close a step?</b></summary>
@@ -702,7 +748,7 @@ Yes. The engine knows controls, scopes, exceptions, and evidence, and nothing ab
 
 <br>
 
-When it was measured, 300 assets with 1,000 connections took less than 50 milliseconds. A network of 1,500 assets and 3,000 connections, built to be as hard as possible for the search, took less than two seconds.
+The sample company takes less than a millisecond. The time grows with the size of the company and with the number of ways that lead to the same place. When it was measured, 300 assets with 390 connections took about half a second, 300 assets with 840 connections took less than two seconds, and 1,500 assets with 2,850 connections took about seven.
 
 </details>
 
@@ -720,6 +766,7 @@ When it was measured, 300 assets with 1,000 connections took less than 50 millis
 | `The website is not built` | Run `npm run build`. |
 | A list of commands instead of the menu | The menu needs a real terminal window. In a script or a log, use a command. |
 | The website is in Arabic | Press **English** at the top. It remembers. |
+| `This format cannot be read here` | It is an old or foreign format, such as `.xls` or PDF. Save it as `.xlsx`, `.docx`, or `.csv` from its program, and attach that. |
 
 ## Working on the code
 

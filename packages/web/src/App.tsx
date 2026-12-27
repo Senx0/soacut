@@ -1,54 +1,47 @@
-import { useEffect } from 'react'
-import { analyze, markdownReport, OWNER, say } from '@soacut/core'
-import { download, templateZip } from './files.ts'
+import { lazy, Suspense, useEffect } from 'react'
+import { OWNER, say } from '@soacut/core'
+import { tabOf } from './logic.ts'
 import { Guide } from './pages/Guide.tsx'
+import { Home } from './pages/Home.tsx'
 import { MapPage } from './pages/MapPage.tsx'
 import { Records } from './pages/Records.tsx'
 import { Results } from './pages/Results.tsx'
 import { Timeline } from './pages/Timeline.tsx'
 import { Try } from './pages/Try.tsx'
-import { OpenFiles, Problems } from './parts/OpenFiles.tsx'
+import { Problems, Troubles } from './parts/Attach.tsx'
 import { AssetPanel, GuardPanel } from './parts/Panels.tsx'
-import { Code, Menu } from './parts/ui.tsx'
-import { PAGES, writeRoute, type Page } from './route.ts'
-import { SiteContext, useSite, useSiteValue, useStore, type Store } from './store.tsx'
+import { Code, Menu, StatusWord } from './parts/ui.tsx'
+import { PAGES, pageLink, VIEWS, writeRoute, type View } from './route.ts'
+import {
+  placeOf,
+  SiteContext,
+  StoreContext,
+  tablesIn,
+  useApp,
+  useSite,
+  useSiteValue,
+  useStore,
+  type Company,
+  type Site,
+} from './store.tsx'
 
-const SCREENS: Record<Page, () => React.ReactNode> = {
+/** Only people who bring a company of their own need the forms and the templates, so these pages are fetched when they are opened. */
+const fetched = (page: () => Promise<{ default: () => React.ReactNode }>) =>
+  lazy(() => page().catch(() => ({ default: Lost })))
+const Start = fetched(() => import('./pages/Start.tsx')),
+  Data = fetched(() => import('./pages/Data.tsx'))
+const SCREENS: Record<(typeof VIEWS)[number], () => React.ReactNode> = {
   results: Results,
   map: MapPage,
   try: Try,
   timeline: Timeline,
   records: Records,
-  guide: Guide,
-}
-
-function Brand() {
-  return (
-    <>
-      <img src="./favicon.svg" alt="" width="32" height="32" />
-      SOACUT
-    </>
-  )
-}
-function Language({ state, dispatch, s }: Pick<Store, 'state' | 'dispatch' | 's'>) {
-  const other = state.lang === 'ar' ? 'en' : 'ar'
-  return (
-    <button type="button" className="language" lang={other} onClick={() => dispatch({ type: 'lang', lang: other })}>
-      {s.header.otherLanguage}
-    </button>
-  )
 }
 
 function Header() {
-  const { model, state, dispatch, d, s, go, reload } = useSite(),
-    { route, lang, source, folder, trial } = state
-  const onTrial = trial.exceptions.length + trial.fixes.length > 0,
-    company = folder ? s.header.folder(folder) : say(model.org.name, lang)
-  const report = () => {
-    const text = markdownReport(d.trialModel, analyze(d.trialModel, d.applied), lang),
-      note = onTrial ? `> ${s.trial.on(trial.exceptions.length, trial.fixes.length)}\n\n` : ''
-    download(`soacut-report-${d.at}.md`, note + text, 'text/markdown')
-  }
+  const { state, dispatch, s } = useApp(),
+    { route, lang } = state,
+    other = lang === 'ar' ? 'en' : 'ar'
   return (
     <header className="top">
       <a
@@ -62,87 +55,158 @@ function Header() {
         {s.header.skip}
       </a>
       <div className="wrap top-row">
-        <a className="brand" href={writeRoute({ ...route, page: 'results' })}>
-          <Brand />
+        <a className="brand" href={pageLink('home')}>
+          <img src="./favicon.svg" alt="" width="32" height="32" />
+          SOACUT
         </a>
         <nav aria-label={s.header.pages}>
           {PAGES.map((page) => (
-            <a key={page} href={writeRoute({ ...route, page })} aria-current={page === route.page ? 'page' : undefined}>
+            <a key={page} href={pageLink(page)} aria-current={page === route.page ? 'page' : undefined}>
               {s.nav[page]}
             </a>
           ))}
         </nav>
-        <Menu label={s.header.files}>
-          {(close) => {
-            const item = (label: string, act: () => void) => (
-              <button
-                type="button"
-                onClick={() => {
-                  close()
-                  act()
-                }}
-              >
-                {label}
-              </button>
-            )
-            return (
-              <>
-                {item(s.header.open, () => dispatch({ type: 'panel', panel: { type: 'open' } }))}
-                {source === 'upload' && item(s.header.sample, () => void reload())}
-                {item(s.header.report, report)}
-                {item(s.header.template, () => download('isms-template.zip', templateZip(lang), 'application/zip'))}
-              </>
-            )
-          }}
-        </Menu>
-        <Language state={state} dispatch={dispatch} s={s} />
-      </div>
-      <div className="context">
-        <div className="wrap context-row">
-          <span title={company}>{company}</span>
-          <Menu
-            label={
-              <>
-                {s.header.asOf} <Code>{d.at}</Code>
-              </>
-            }
-          >
-            {(close) => (
-              <>
-                <label className="field">
-                  <span>{s.header.changeDate}</span>
-                  <input
-                    type="date"
-                    defaultValue={d.at}
-                    onChange={(e) => e.target.value && go({ at: e.target.value })}
-                  />
-                </label>
-                {route.at && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      close()
-                      go({ at: undefined })
-                    }}
-                  >
-                    {s.header.defaultDate}
-                  </button>
-                )}
-              </>
-            )}
-          </Menu>
-        </div>
-        {onTrial && <p className="wrap on-paper">{s.trial.on(trial.exceptions.length, trial.fixes.length)}</p>}
-        {d.custom && (
-          <div className="wrap context-start">
-            <span>{s.header.startsAt(d.t.node(d.custom))}</span>
-            <button type="button" className="link" onClick={() => go({ start: undefined })}>
-              {s.header.defaultStart}
-            </button>
-          </div>
-        )}
+        <button type="button" className="language" lang={other} onClick={() => dispatch({ type: 'lang', lang: other })}>
+          {s.header.otherLanguage}
+        </button>
       </div>
     </header>
+  )
+}
+
+/** Above everything about one company: whose result this is, on which date, and the parts of it. */
+function Area({ company, site }: { company: Company; site: Site | null }) {
+  const { state, s, go } = useApp(),
+    { route, lang } = state,
+    own = route.page === 'company',
+    views: View[] = own ? ['data', ...VIEWS] : [...VIEWS]
+  const { trial } = company,
+    onTrial = trial.exceptions.length + trial.fixes.length > 0,
+    model = company.loaded.model,
+    name = company.folder
+      ? s.header.folder(company.folder)
+      : model
+        ? say(model.org.name, lang)
+        : tablesIn(company).org[0]?.['name'] || s.data.unnamed
+  return (
+    <section className="area" aria-labelledby="area-title">
+      <div className="wrap area-row">
+        <p className="area-title" id="area-title">
+          {!own ? s.area.example : route.view === 'data' ? s.area.data : s.area.company}
+        </p>
+        <div className="area-about small">
+          <span title={name}>{name}</span>
+          {site && (
+            <Menu
+              label={
+                <>
+                  {s.header.asOf} <Code>{site.d.at}</Code>
+                </>
+              }
+            >
+              {(close) => (
+                <>
+                  <label className="field">
+                    <span>{s.header.changeDate}</span>
+                    <input
+                      type="date"
+                      defaultValue={site.d.at}
+                      onChange={(e) => e.target.value && go({ at: e.target.value })}
+                    />
+                  </label>
+                  {route.at && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        close()
+                        go({ at: undefined })
+                      }}
+                    >
+                      {s.header.defaultDate}
+                    </button>
+                  )}
+                </>
+              )}
+            </Menu>
+          )}
+        </div>
+        {!own && (
+          <a className="button main" href={pageLink('company')}>
+            {s.home.test}
+          </a>
+        )}
+      </div>
+      <nav className="wrap area-parts" aria-label={s.area.parts}>
+        {views.map((view) => (
+          <a
+            key={view}
+            href={writeRoute({
+              ...route,
+              view,
+              tab: view === 'data' ? 'org' : view === 'records' ? 'controls' : route.tab,
+            })}
+            aria-current={view === route.view ? 'page' : undefined}
+          >
+            {s.views[view]}
+          </a>
+        ))}
+      </nav>
+      {onTrial && <p className="wrap on-paper">{s.trial.on(trial.exceptions.length, trial.fixes.length)}</p>}
+      {site?.d.custom && route.view !== 'data' && (
+        <div className="wrap area-start">
+          <span>{s.header.startsAt(site.d.t.node(site.d.custom))}</span>
+          <button type="button" className="link" onClick={() => go({ start: undefined })}>
+            {s.header.defaultStart}
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+/** While the data is filled in: the result so far, or how much is left before there is one. */
+function Progress({ company, site }: { company: Company; site: Site | null }) {
+  const { dispatch, s, go } = useApp(),
+    missing = (company.troubles ?? []).filter((x) => x.severity === 'error'),
+    first = missing[0]
+  if (!site && !first) return null
+  return (
+    <aside className="trial">
+      <div className="wrap" aria-live="polite">
+        {site ? (
+          <>
+            <p className="progress night">
+              {s.data.now}
+              {(['open', 'unproven', 'closed'] as const).map((status) => {
+                const n = site.d.targets.filter((x) => x.status === status).length
+                return n > 0 && <StatusWord key={status} status={status}>{`${s.status[status]} ${n}`}</StatusWord>
+              })}
+            </p>
+            <a className="button" href={pageLink('company')}>
+              {s.data.show}
+            </a>
+          </>
+        ) : (
+          first && (
+            <>
+              <p>{s.data.left(missing.length)}</p>
+              <button
+                type="button"
+                className="button"
+                onClick={() => {
+                  if (first.row === null) document.getElementById('main')!.focus()
+                  else
+                    dispatch({ type: 'spot', spot: { sheet: first.sheet, row: first.row, column: first.column ?? '' } })
+                  go({ tab: tabOf(first.sheet) })
+                }}
+              >
+                {s.data.goTo}
+              </button>
+            </>
+          )
+        )}
+      </div>
+    </aside>
   )
 }
 
@@ -164,7 +228,7 @@ function TrialBar() {
 
 /** The end of every page: whose project this is, and what a result does not say. */
 function Footer() {
-  const { state, s } = useSite()
+  const { state, s } = useApp()
   return (
     <footer className="bottom">
       <div className="wrap owner">
@@ -194,67 +258,120 @@ function Footer() {
   )
 }
 
-function Site() {
-  const { state, dispatch, d } = useSite(),
-    { panel, route } = state,
-    Screen = SCREENS[route.page],
-    close = () => dispatch({ type: 'panel', panel: null })
-  // void matters: newer browsers return a promise from scrollTo, and React would call it as a cleanup function.
-  useEffect(() => void scrollTo(0, 0), [route.page])
-  const count = (status: string) => d.targets.filter((x) => x.status === status).length
+/** In place of a page that could not be fetched. The connection broke, or a newer version of the site has replaced its files. */
+function Lost() {
+  const { s } = useApp()
+  return (
+    <header className="lead">
+      <h1>{s.lost.title}</h1>
+      <p>{s.lost.about}</p>
+      <div className="buttons">
+        <button type="button" className="button main" onClick={() => location.reload()}>
+          {s.lost.refresh}
+        </button>
+      </div>
+    </header>
+  )
+}
+
+/** The same for a file that could not be saved or read. The page above it still works. */
+function LostBar() {
+  const { s } = useApp()
+  return (
+    <aside className="trial">
+      <div className="wrap" role="alert">
+        <p>
+          {s.lost.title}. {s.lost.about}
+        </p>
+        <button type="button" className="button" onClick={() => location.reload()}>
+          {s.lost.refresh}
+        </button>
+      </div>
+    </aside>
+  )
+}
+
+/** A company whose records cannot be judged yet: what is missing in them, or what is wrong. */
+function Unfinished({ company }: { company: Company }) {
+  const { state, s } = useApp(),
+    errors = company.troubles?.filter((x) => x.severity === 'error')
   return (
     <>
-      <Header />
-      <main id="main" tabIndex={-1} className="wrap">
-        <Screen />
-      </main>
-      <Footer />
-      <TrialBar />
+      <header className="lead">
+        <h1>{errors ? s.company.waiting : s.problems.title}</h1>
+        <p>{errors ? s.company.waitingAbout : s.problems.again}</p>
+      </header>
+      {errors ? (
+        <Troubles troubles={errors} tables={tablesIn(company)} links />
+      ) : (
+        <Problems problems={company.loaded.problems} lang={state.lang} s={s} />
+      )}
+    </>
+  )
+}
+
+/** One part of the result of one company, with its bars and panels. */
+function Result({ view }: { view: (typeof VIEWS)[number] }) {
+  const { state, dispatch, d } = useSite(),
+    { panel } = state,
+    Screen = SCREENS[view],
+    close = () => dispatch({ type: 'panel', panel: null }),
+    count = (status: string) => d.targets.filter((x) => x.status === status).length
+  return (
+    <>
+      <Screen />
       <p className="unseen" aria-live="polite">
         {d.t.truth(count('open'), count('unproven'))}
       </p>
       {panel?.type === 'guard' && <GuardPanel guard={panel.guard} model={panel.model} onClose={close} />}
       {panel?.type === 'asset' && <AssetPanel id={panel.id} onClose={close} />}
-      {panel?.type === 'open' && <OpenFiles onClose={close} />}
     </>
   )
 }
 
-export function App() {
-  const store = useStore(),
+/** The page of the example or of the visitor's own company. */
+function CompanyPage({ company }: { company: Company | null }) {
+  const { state, s } = useApp(),
+    { view } = state.route
+  if (view === 'start' || view === 'data' || (!company && state.route.page === 'company'))
+    return <Suspense fallback={<p>{s.data.loading}</p>}>{view === 'data' && company ? <Data /> : <Start />}</Suspense>
+  if (!company) return state.failed ? <p>{s.failed}</p> : null
+  return company.loaded.model ? <Result view={view} /> : <Unfinished company={company} />
+}
+
+function Frame() {
+  const store = useApp(),
     site = useSiteValue(store),
-    { state, s } = store
-  if (site)
-    return (
-      <SiteContext value={site}>
-        <Site />
-      </SiteContext>
-    )
-  if (!state.loaded && !state.failed) return null
-  // No records to draw from: say what is wrong with them, in either language.
+    { route } = store.state,
+    inside = route.page === 'example' || route.page === 'company',
+    company = inside ? store.state[placeOf(route)] : null,
+    shown = company && route.view !== 'start'
+  // void matters: newer browsers return a promise from scrollTo, and React would call it as a cleanup function.
+  useEffect(() => void scrollTo(0, 0), [route.page, route.view, route.view === 'data' ? route.tab : ''])
   return (
-    <>
-      <header className="top">
-        <div className="wrap top-row">
-          <span className="brand">
-            <Brand />
-          </span>
-          <Language {...store} />
-        </div>
-      </header>
-      <main className="wrap">
-        {state.loaded ? (
-          <>
-            <header className="lead">
-              <h1>{s.problems.title}</h1>
-              <p>{s.problems.again}</p>
-            </header>
-            <Problems problems={state.loaded.problems} lang={state.lang} s={s} />
-          </>
-        ) : (
-          <p>{s.failed}</p>
-        )}
+    <SiteContext value={site}>
+      <Header />
+      {shown && <Area company={company} site={site} />}
+      <main id="main" tabIndex={-1} className={route.page === 'home' ? 'home' : 'wrap'}>
+        {route.page === 'home' ? <Home /> : route.page === 'guide' ? <Guide /> : <CompanyPage company={company} />}
       </main>
-    </>
+      <Footer />
+      {store.state.lost ? (
+        <LostBar />
+      ) : (
+        shown &&
+        (route.view !== 'data'
+          ? site && <TrialBar />
+          : company.source !== 'folder' && <Progress company={company} site={site} />)
+      )}
+    </SiteContext>
+  )
+}
+
+export function App() {
+  return (
+    <StoreContext value={useStore()}>
+      <Frame />
+    </StoreContext>
   )
 }

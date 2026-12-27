@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { say, type GuardResult, type Messages, type Model, type Status, type Step } from '@soacut/core'
 import { roundedPath, type Point } from './line.ts'
 import { useMedia } from './parts/ui.tsx'
-import { useSite } from './store.tsx'
+import { useApp } from './store.tsx'
 import './walls.css'
 
 export interface WallsProps {
@@ -11,7 +11,8 @@ export interface WallsProps {
   path: Step[]
   status: Status
   selected?: string | undefined
-  onPick: (guard: GuardResult) => void
+  /** Without it the walls are only a drawing. */
+  onPick?: (guard: GuardResult) => void
 }
 interface Lines {
   solid: string
@@ -26,7 +27,7 @@ interface Lines {
  * Text is plain HTML so Arabic wraps correctly. The line is an SVG on top, measured from where the gaps really are.
  */
 export function Walls({ model, t, path, status, selected, onPick }: WallsProps) {
-  const { s } = useSite(),
+  const { s } = useApp(),
     box = useRef<HTMLDivElement>(null),
     paper = useMedia('print') // it has a width of its own, and no resize is reported when the page is printed
   const [lines, setLines] = useState<Lines>({ solid: '', dashed: '', stop: null, width: 0, height: 0 })
@@ -122,21 +123,30 @@ export function Walls({ model, t, path, status, selected, onPick }: WallsProps) 
             </p>
             {step.guards.map((g) => {
               const key = `${g.control}@${g.asset}`
+              const wall = (
+                <>
+                  <span className="walls-long">
+                    <b>{t.control(g.control)}</b> <bdi className="walls-id">{g.control}</bdi>
+                    <i data-done={implemented.has(g.control) || undefined}>{t.soaClaim(g.control)}</i>
+                  </span>
+                  <span className="walls-gap" data-gap={g.level} />
+                  <span className="walls-short" />
+                </>
+              )
               return (
                 <div key={key} className="walls-guard" data-level={g.level}>
-                  <button
-                    type="button"
-                    className="walls-row walls-wall"
-                    aria-pressed={selected === key}
-                    onClick={() => onPick(g)}
-                  >
-                    <span className="walls-long">
-                      <b>{t.control(g.control)}</b> <bdi className="walls-id">{g.control}</bdi>
-                      <i data-done={implemented.has(g.control) || undefined}>{t.soaClaim(g.control)}</i>
-                    </span>
-                    <span className="walls-gap" data-gap={g.level} />
-                    <span className="walls-short" />
-                  </button>
+                  {onPick ? (
+                    <button
+                      type="button"
+                      className="walls-row walls-wall"
+                      aria-pressed={selected === key}
+                      onClick={() => onPick(g)}
+                    >
+                      {wall}
+                    </button>
+                  ) : (
+                    <p className="walls-row">{wall}</p>
+                  )}
                   <p className="walls-row walls-why">
                     <span>{t.short(g)}</span>
                   </p>

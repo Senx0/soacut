@@ -4,6 +4,7 @@ import {
   exceptionYaml,
   judgeException,
   messages,
+  newRow,
   openExceptionOn,
   trialAssets,
   trialControls,
@@ -13,7 +14,7 @@ import {
   type Verdict,
 } from '@soacut/core'
 import { Mark, Rich, StatusWord } from '../parts/ui.tsx'
-import { useSite } from '../store.tsx'
+import { tablesIn, useSite } from '../store.tsx'
 import { Walls } from '../Walls.tsx'
 
 /** Control names in a list, the ones that guard a path on the map first. */
@@ -38,14 +39,33 @@ function ControlOptions({ list }: { list: Control[] }) {
 
 /** One clear sentence first, then what to do with it. */
 function Decision({ trial, verdict, onOffer }: { trial: Trial; verdict: Verdict; onOffer: (id: string) => void }) {
-  const { model, d, s, dispatch, state } = useSite(),
+  const { model, d, s, dispatch, state, company, edit, go } = useSite(),
     [copied, setCopied] = useState('')
   const { outcome, tone, substitutes } = verdict,
     { main, notes } = d.t.verdict(trial, verdict, d.at)
   const applied = state.trial.exceptions.some(
       (x) => x.control === trial.control && x.asset === trial.asset && x.compensating?.[0] === trial.compensating?.[0],
     ),
-    record = exceptionYaml(model, trial, d.at)
+    record = exceptionYaml(model, trial, d.at),
+    /** Whoever fills in their company here adds the exception to it. Everyone else copies it for their files. */
+    here = state.route.page === 'company' && company.source !== 'folder'
+  const add = () => {
+    const row = tablesIn(company).exceptions.length
+    edit((tables) => ({
+      ...tables,
+      exceptions: [
+        ...tables.exceptions,
+        {
+          ...newRow(tables, 'exceptions', d.at),
+          control: trial.control,
+          assets: trial.asset,
+          compensating: trial.compensating?.join(', ') ?? '',
+        },
+      ],
+    }))
+    dispatch({ type: 'spot', spot: { sheet: 'exceptions', row, column: 'reason' } })
+    go({ view: 'data', tab: 'exceptions' })
+  }
   return (
     <>
       <Mark status={tone} />
@@ -78,13 +98,19 @@ function Decision({ trial, verdict, onOffer }: { trial: Trial; verdict: Verdict;
         >
           {applied ? s.try.applied : s.try.apply}
         </button>
-        <button
-          type="button"
-          className="button"
-          onClick={() => void navigator.clipboard.writeText(record).then(() => setCopied(record))}
-        >
-          {copied === record ? s.try.copied : s.try.copy}
-        </button>
+        {here ? (
+          <button type="button" className="button" onClick={add}>
+            {s.try.add}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="button"
+            onClick={() => void navigator.clipboard.writeText(record).then(() => setCopied(record))}
+          >
+            {copied === record ? s.try.copied : s.try.copy}
+          </button>
+        )}
       </div>
       {copied === record && (
         <p className="small">

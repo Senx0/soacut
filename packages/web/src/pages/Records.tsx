@@ -10,7 +10,7 @@ const FILTERS = ['all', 'guards', 'notImplemented'] as const
 /** The seven files, readable and searchable. A table on a laptop, one block per record on a phone. */
 export function Records() {
   const site = useSite(),
-    { model, d, s, state } = site,
+    { model, d, s, state, company } = site,
     { tab } = state.route
   const wide = useMedia('(min-width: 1000px), print'),
     paper = useMedia('print'),
@@ -39,7 +39,7 @@ export function Records() {
     <>
       <header className="lead">
         <h1>{s.records.title}</h1>
-        <p>{s.records.intro}</p>
+        <p>{company.source === 'made' ? s.records.made : s.records.intro}</p>
       </header>
       <nav className="tabs" aria-label={s.records.title}>
         {FILES.map((f) => (

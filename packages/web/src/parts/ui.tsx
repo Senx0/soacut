@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import type { Status } from '@soacut/core'
-import { useSite } from '../store.tsx'
+import { useApp } from '../store.tsx'
 
 /** A small wall: whole when closed, with the line passing through when it is not. */
 export function Mark({ status }: { status: Status }) {
@@ -12,7 +12,7 @@ export function Mark({ status }: { status: Status }) {
   )
 }
 export function StatusWord({ status, children }: { status: Status; children?: ReactNode }) {
-  const { s } = useSite()
+  const { s } = useApp()
   return (
     <span className="status" data-status={status}>
       <Mark status={status} />
@@ -41,10 +41,28 @@ export function showDrawing(): void {
 }
 
 /** A button that opens a small box right below it. Escape and a press outside close it. */
-export function Menu({ label, children }: { label: ReactNode; children: (close: () => void) => ReactNode }) {
+export function Menu({
+  label,
+  look = 'menu-button',
+  children,
+}: {
+  label: ReactNode
+  look?: string
+  children: (close: () => void) => ReactNode
+}) {
   const [open, setOpen] = useState(false),
     box = useRef<HTMLDivElement>(null),
+    choices = useRef<HTMLDivElement>(null),
     id = useId()
+  // The box starts where its button does. Where it would run past the end of the page, it moves back inside.
+  useLayoutEffect(() => {
+    if (!open) return
+    const menu = choices.current!,
+      at = menu.getBoundingClientRect(),
+      column = menu.closest('.wrap')!.getBoundingClientRect()
+    menu.style.translate = `${Math.max(column.left - at.left, 0) || Math.min(column.right - at.right, 0)}px`
+    menu.scrollIntoView({ block: 'nearest' })
+  }, [open])
   useEffect(() => {
     if (!open) return
     const outside = (e: PointerEvent) => {
@@ -64,17 +82,11 @@ export function Menu({ label, children }: { label: ReactNode; children: (close: 
   }, [open])
   return (
     <div className="menu" ref={box}>
-      <button
-        type="button"
-        className="menu-button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen(!open)}
-      >
+      <button type="button" className={look} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         {label}
       </button>
       {open && (
-        <div className="menu-box" id={id}>
+        <div className="menu-box" id={id} ref={choices}>
           {children(() => setOpen(false))}
         </div>
       )}
@@ -84,7 +96,7 @@ export function Menu({ label, children }: { label: ReactNode; children: (close: 
 
 /** The one dialog of the site: slides up on a phone, sits at the side on a laptop. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  const { s } = useSite(),
+  const { s } = useApp(),
     dialog = useRef<HTMLDialogElement>(null),
     opener = useRef(document.activeElement),
     id = useId()

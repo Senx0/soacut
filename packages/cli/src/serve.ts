@@ -51,7 +51,9 @@ export function serve({ root, port, launch, own }: ServeOptions): Promise<Runnin
         return send(500, (e as Error).message) // the folder was moved, or an editor is halfway through saving
       }
     }
-    const file = normalize(join(root, path === '/' ? 'index.html' : path))
+    // The fictional company the site was built with stays within reach as the example.
+    const wanted = path === '/' ? 'index.html' : own && path === '/example.json' ? 'isms.json' : path,
+      file = normalize(join(root, wanted))
     if (!file.startsWith(root + sep) || !existsSync(file) || !extname(file)) return send(404, 'Not found')
     send(200, readFileSync(file), TYPES[extname(file)] ?? 'application/octet-stream')
   })

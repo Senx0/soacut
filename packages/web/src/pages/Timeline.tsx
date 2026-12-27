@@ -111,7 +111,7 @@ export function Timeline() {
                 </p>
               </div>
               {e.changes.length > 0 && (
-                <button type="button" className="button" onClick={() => go({ page: 'results', at: e.date })}>
+                <button type="button" className="button" onClick={() => go({ view: 'results', at: e.date })}>
                   {s.timeline.goTo}
                 </button>
               )}

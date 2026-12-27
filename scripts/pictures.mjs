@@ -30,6 +30,17 @@ export async function openSite({ lang, page: name = '', width, height, scale = 1
   return page
 }
 
+/** Starts a company from the first template, goes to one of its pages, and opens the first record there. */
+export async function fillIn(view, address) {
+  await view.locator('.choice .button.main').first().click()
+  await view.locator('.steps').waitFor()
+  await view.evaluate((x) => void (location.hash = x), `#/${address}`)
+  if (address === 'company') return view.locator('.walls-solid[d^="M"]').waitFor({ state: 'attached' })
+  await view.locator(`.steps [aria-current][href="#/${address}"]`).waitFor()
+  const first = view.locator('.record button[aria-expanded=false]').first()
+  if (await first.count()) await first.click()
+}
+
 const bundle = join(process.cwd(), 'node_modules/.cache/soacut-home.mjs')
 await build({
   entryPoints: ['packages/cli/src/home/home.ts'],

@@ -1,7 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { AT, baydar } from '../../core/test/sample.ts'
-import { derive, evidenceState, exceptionState } from '../src/logic.ts'
+import { checkTables, emptyTables, readyTables, tablesOf } from '@soacut/core'
+import { AT, baydar, files } from '../../core/test/sample.ts'
+import {
+  cellsOf,
+  controlChoices,
+  controlGroups,
+  derive,
+  evidenceState,
+  exceptionState,
+  plainReport,
+  recordPlace,
+  recordWords,
+  showcase,
+  stepsOf,
+  troublePlace,
+} from '../src/logic.ts'
 import { readRoute } from '../src/route.ts'
+import { strings } from '../src/strings.ts'
 
 const model = baydar(),
   none = { exceptions: [], fixes: [] }
@@ -71,5 +86,76 @@ describe('records', () => {
       'EV-09': 'expired',
     })
     expect(exceptionState(model.exceptions[0]!, '2020-01-01')).toBe('future')
+  })
+})
+
+describe('the front page and the report', () => {
+  it('shows the longest open path, and how many single fixes would cut it', () => {
+    const show = showcase(model, 'ar')!
+    expect([show.percent, show.target.asset, show.target.path.length, show.fixes]).toEqual([100, 'payroll', 3, 3])
+  })
+  it('the report is about the company as it is written', () => {
+    expect(plainReport(model, 'en')).toContain('As of 2027-01-15. The SoA says 100% implemented.')
+  })
+})
+
+describe('filling in a company', () => {
+  const s = strings('en'),
+    sample = tablesOf(files()),
+    find = (sheet: keyof typeof sample, id: string) => sample[sheet].findIndex((r) => r['id'] === id)
+  it('has a step for each file, with how much is left in it', () => {
+    const blank = emptyTables('en'),
+      steps = stepsOf(blank, checkTables(blank, 'en').troubles)
+    expect(steps.map((x) => [x.tab, x.count, x.left])).toEqual([
+      ['org', 1, 1],
+      ['assets', 0, 1],
+      ['connections', 0, 0],
+      ['controls', 93, 0],
+      ['exceptions', 0, 0],
+      ['evidence', 0, 0],
+      ['risks', 0, 0],
+    ])
+    expect(steps[0]!.sheets).toEqual(['org', 'entries'])
+  })
+  it('puts the controls that change the result first, and forgets none', () => {
+    const { used, rest } = controlGroups(readyTables('shop', 'en')),
+      all = [...used, ...rest.flatMap((x) => x.rows)]
+    expect(used).toHaveLength(9)
+    expect(new Set(all).size).toBe(93)
+    expect(rest.map((x) => x.theme)).toEqual([5, 6, 7, 8])
+    const choices = controlChoices(sample)
+    expect(choices.barriers.length + choices.organisational.length + choices.yours.length).toBe(93)
+    expect(choices.barriers).toContain('A.8.5')
+  })
+  it('asks only for the cells that a record needs', () => {
+    const keys = (id: string) => cellsOf(sample, 'controls', find('controls', id)).usual.map((c) => c.key)
+    expect(keys('A.8.5')).not.toContain('guard')
+    expect(keys('A.8.5')).not.toContain('response_target_minutes')
+    const asked = cellsOf(sample, 'controls', find('controls', 'A.8.16')),
+      all = [...asked.usual, ...asked.later].map((c) => c.key)
+    expect(all).toContain('response_target_minutes')
+    const own = { ...sample, controls: [{ id: 'X-01' }] }
+    expect(cellsOf(own, 'controls', 0).usual.map((c) => c.key)).toEqual(expect.arrayContaining(['title', 'guard']))
+  })
+  it('names a record by what a person knows it by', () => {
+    expect(recordWords(sample, 'connections', 0, s, 'en').title).toBe('Internet → Staff VPN')
+    expect(recordWords(sample, 'exceptions', find('exceptions', 'EX-03'), s, 'ar')).toEqual({
+      title: 'A.8.7 الحماية من البرمجيات الخبيثة',
+      about: 'أجهزة المطورين',
+    })
+    expect(recordWords({ ...sample, assets: [{}] }, 'assets', 0, s, 'en').title).toBe('')
+  })
+  it('says where a problem or a record is written', () => {
+    const tables = { ...sample, assets: [{ ...sample.assets[0]!, type: 'laptop' }, ...sample.assets.slice(1)] },
+      trouble = checkTables(tables, 'en').troubles[0]!
+    expect(troublePlace(trouble, tables, undefined, s, 'en')).toBe('Under Assets: Staff VPN')
+    const origins = { ...emptyTables('en'), assets: [{ grid: 'Sheet2', line: 5 }] } as never
+    expect(troublePlace(trouble, tables, origins, s, 'en')).toBe('Sheet2, row 5')
+    const where = { 'EX-01': { file: 'exceptions.yaml', line: 1 } }
+    expect(recordPlace('EX-01', { where }, s)).toBe('exceptions.yaml:1')
+    expect(recordPlace('EX-01', { where, bundle: 'all.json' }, s)).toBe('all.json:1')
+    expect(recordPlace('EX-01', { where, tables: sample }, s)).toBeNull()
+    expect(recordPlace(sample.assets[0]!['id']!, { where, tables: sample, origins }, s)).toBe('Sheet2, row 5')
+    expect(recordPlace('TRIAL-1', { where }, s)).toBe(s.results.trialRecord)
   })
 })

@@ -1,18 +1,27 @@
 // Takes the README pictures from the built site and from the terminal menu itself, so they always show the real thing.
 // Run: npm run build, then npm run images.
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { crc32 } from 'node:zlib'
-import { browser, drawTerminal, openSite } from './pictures.mjs'
+import { browser, drawTerminal, fillIn, openSite } from './pictures.mjs'
 
 /** The pages of the site in the README files: their address on it, and how much of each one shows. */
 const SITE = {
-  ar: { results: ['?target=payroll', 1184], try: ['try', 1024] },
+  ar: {
+    home: ['', 632],
+    results: ['example?target=payroll', 1360],
+    company: ['company', 1124],
+    data: ['company/data/connections', 1225],
+    try: ['example/try', 1126],
+  },
   en: {
-    results: ['?target=payroll', 1184],
-    map: ['map', 1000],
-    try: ['try', 1064],
-    timeline: ['timeline', 920],
-    records: ['records/exceptions', 1000],
+    home: ['', 632],
+    results: ['example?target=payroll', 1360],
+    company: ['company', 1254],
+    data: ['company/data/connections', 1225],
+    map: ['example/map', 1112],
+    try: ['example/try', 1154],
+    timeline: ['example/timeline', 1020],
+    records: ['example/records/exceptions', 1100],
   },
 }
 /** The moving picture: the keys that are pressed, one step at a time, and how long each page stays, in seconds. */
@@ -24,6 +33,7 @@ const DEMO = [
   ['enter', 4.5],
 ]
 const names = []
+mkdirSync('docs/images', { recursive: true })
 
 /** Rounds the corners and saves. A line around the pictures of the site keeps their edge visible on a white page. */
 async function finish(png, name, line) {
@@ -82,7 +92,9 @@ function animate(frames) {
 
 for (const lang of ['ar', 'en']) {
   for (const [name, [address, height]] of Object.entries(SITE[lang])) {
-    const page = await openSite({ lang, page: address, width: 1280, height, scale: 1.5 })
+    const own = address.startsWith('company/'),
+      page = await openSite({ lang, page: own ? 'company' : address, width: 1280, height, scale: 1.5 })
+    if (own) await fillIn(page, address)
     await finish(await page.screenshot(), `${name}-${lang}`, true)
     await page.close()
   }

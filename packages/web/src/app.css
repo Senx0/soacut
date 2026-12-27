@@ -34,7 +34,8 @@ fieldset {
 }
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -157,9 +158,6 @@ details[open] > summary::after {
   display: flex;
   margin-inline: 8px auto;
 }
-.brand:has(+ .language) {
-  margin-inline-end: auto;
-}
 .top nav a {
   display: flex;
   align-items: center;
@@ -194,7 +192,8 @@ details[open] > summary::after {
   cursor: pointer;
   white-space: nowrap;
 }
-.menu-button::after {
+.menu-button::after,
+.menu-open::after {
   content: '';
   width: 7px;
   height: 7px;
@@ -206,10 +205,11 @@ details[open] > summary::after {
 .menu-box {
   position: absolute;
   inset-block-start: 100%;
-  inset-inline-end: 0;
+  inset-inline-start: 0;
   z-index: 8;
   min-width: 240px;
   padding: 8px;
+  scroll-margin-block: 16px 80px; /* the bar at the end of the screen never covers it */
   background: var(--sheet);
   border: 1.5px solid var(--ink);
   border-radius: var(--radius);
@@ -231,36 +231,9 @@ details[open] > summary::after {
 .menu-box > .field {
   padding: 8px 12px;
 }
-.context {
-  border-top: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--soft);
-  font-size: 0.875rem;
-}
-.context-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.context .menu-button {
-  padding-inline: 0;
-}
-.context-row > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.context-start {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 16px;
-  padding-block: 4px;
-  border-top: 1px solid var(--rule);
-  color: var(--ink);
-}
 .link {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -271,9 +244,74 @@ details[open] > summary::after {
   text-underline-offset: 4px;
   cursor: pointer;
 }
-.context .menu-box {
+
+/* ---------- Whose company this is, above every page about it ---------- */
+.area {
+  background: var(--sheet);
+  border-bottom: 1px solid var(--rule);
+}
+.area-row {
+  display: grid;
+  grid-template: 'title button' auto 'about button' auto / minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  padding-block: 16px 4px;
+}
+.area-title {
+  grid-area: title;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.area-about {
+  grid-area: about;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+}
+.area-about > span {
+  overflow-wrap: anywhere;
+}
+.area-row > .button {
+  grid-area: button;
+}
+.area .menu-button {
+  padding-inline: 0;
+}
+.area .menu-box {
   color: var(--ink);
   font-size: 1rem;
+}
+.area-parts {
+  display: flex;
+  gap: 0 32px;
+}
+.area-parts a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--soft);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.area-parts a:hover {
+  color: var(--ink);
+}
+.area-parts a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -3px var(--ink);
+}
+.area-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  padding-block: 4px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
 }
 
 /* ---------- Page frame ---------- */
@@ -382,6 +420,10 @@ main h2 {
 
 /* ---------- Buttons and fields ---------- */
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 44px;
   padding: 8px 18px;
   border: 1.5px solid var(--wall);
@@ -390,7 +432,14 @@ main h2 {
   color: var(--wall);
   font-weight: 600;
   line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
+}
+.button.big {
+  min-height: 56px;
+  padding-inline: 32px;
+  font-size: 1.25rem;
 }
 .button:hover {
   background: var(--tint);
@@ -412,13 +461,17 @@ main h2 {
   flex-wrap: wrap;
   gap: 12px;
 }
+.lead .buttons {
+  margin-block-start: 24px;
+}
 .field {
   display: grid;
   gap: 4px;
   font-weight: 500;
 }
 .field > select,
-.field > input {
+.field > input:not([type='checkbox']),
+.field > textarea {
   width: 100%;
   min-height: 48px;
   padding: 8px 14px;
@@ -427,7 +480,8 @@ main h2 {
   background: var(--sheet);
   font-weight: 400;
 }
-.field > select {
+.field > select,
+.record-status > select {
   appearance: none;
   padding-inline-end: 40px;
   background: var(--sheet)
@@ -436,7 +490,7 @@ main h2 {
   text-overflow: ellipsis;
   cursor: pointer;
 }
-[dir='rtl'] .field > select {
+[dir='rtl'] :is(.field, .record-status) > select {
   background-position: left 14px center;
 }
 .check {
@@ -1273,6 +1327,18 @@ td {
   gap: 16px;
   padding-block: 10px;
 }
+.trial > [role='alert'] {
+  flex-wrap: wrap; /* a whole sentence, so on a phone the button goes below it */
+  gap: 8px 16px;
+}
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  padding: 0;
+  border-radius: 0; /* the round corners of the dark panel would cut the first mark */
+}
 .trial .button {
   flex: none;
   border-color: #fff;
@@ -1319,7 +1385,7 @@ td {
   .top nav {
     order: 1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, auto);
     width: calc(100% + 2 * var(--side));
     margin-inline: calc(-1 * var(--side));
     border-top: 1px solid var(--rule);
@@ -1328,6 +1394,21 @@ td {
     justify-content: center;
     min-height: 44px;
     padding-inline: 4px;
+    font-size: 0.875rem;
+  }
+  .area-row {
+    grid-template-areas: 'title title' 'about button';
+    padding-block-start: 12px;
+  }
+  .area-parts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    justify-items: start;
+    gap: 0 16px;
+  }
+  .area-parts a {
+    min-height: 44px;
     font-size: 0.875rem;
   }
 }
@@ -1430,6 +1511,7 @@ td {
 /* On paper: no controls, and nothing cut in half. */
 @media print {
   .top nav,
+  .area-parts,
   .menu,
   .language,
   .trial,
@@ -1453,7 +1535,8 @@ td {
     all: unset;
   }
   body {
-    background: none;
+    --paper: #fff; /* whatever takes the colour of the page takes the colour of the sheet */
+    --hatch: var(--doubt); /* some PDF readers leave a striped fill out */
     font-size: 0.8125rem;
   }
   main {
@@ -1473,7 +1556,12 @@ td {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
   .night,
+  .choice,
   .pairs > section,
   .stage-fixes,
   .guide > li,

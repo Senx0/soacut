@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { guardKind, say, searchKey, type GuardResult, type Text } from '@soacut/core'
-import { evidenceState, exceptionState } from './logic.ts'
+import { evidenceState, exceptionState, recordPlace } from './logic.ts'
 import { Code, Rich, StatusWord } from './parts/ui.tsx'
 import type { Tab } from './route.ts'
 import type { Site } from './store.tsx'
@@ -22,14 +22,19 @@ const Word = ({ tone, children }: { tone: Tone; children: ReactNode }) => (
 
 /** Every record of one file as labelled values. The records page, and the panel behind each wall, both draw from here. */
 export function rowsOf(site: Site, tab: Tab): Row[] {
-  const { model, where, d, s } = site,
+  const { model, where, company, d, s } = site,
     { t, at, now } = d,
     c = s.records.columns
   const text = (x: Text) => say(x, t.lang)
-  const place = (id: string): [string, ReactNode] => [
-    c.place,
-    where[id] ? <Code key="place">{`${where[id].file}:${where[id].line}`}</Code> : s.results.trialRecord,
-  ]
+  // A company that was filled in on the site has no files yet, so its records have no place to show.
+  const place = (id: string): [string, ReactNode][] => {
+    const written = recordPlace(
+      id,
+      { where, bundle: company.bundle, tables: company.tables, origins: company.origins },
+      s,
+    )
+    return written ? [[c.place, id.startsWith('TRIAL-') ? written : <Code key="place">{written}</Code>]] : []
+  }
   const nodes = (ids: 'all' | string[]) =>
     ids === 'all' ? s.records.allAssets : ids.map(t.node).join(t.pick('، ', ', ')) || '-'
   const control = (id: string) => (
@@ -87,7 +92,7 @@ export function rowsOf(site: Site, tab: Tab): Row[] {
               [c.owner, a.owner],
               [c.classification, s.records.classifications[a.classification]],
               [c.reach, <StatusWord key="reach" status={now.reach[a.id]!} />],
-              place(a.id),
+              ...place(a.id),
             ],
           },
           [t.node(a.id)],
@@ -114,7 +119,7 @@ export function rowsOf(site: Site, tab: Tab): Row[] {
                   {s.map.legend[step.status]}
                 </StatusWord>,
               ],
-              place(x.id),
+              ...place(x.id),
             ],
           },
           [t.node(x.from), t.node(x.to), ...x.guarded_by.map(t.control)],
@@ -145,7 +150,7 @@ export function rowsOf(site: Site, tab: Tab): Row[] {
               [c.onMap, onMap],
               [c.owner, x.owner],
               [c.why, text(x.why)],
-              place(x.id),
+              ...place(x.id),
             ],
           },
           [t.control(x.id)],
@@ -173,7 +178,7 @@ export function rowsOf(site: Site, tab: Tab): Row[] {
               [c.period, <Rich key="period">{s.records.span(x.approved_on, x.expires_on)}</Rich>],
               [c.substitutes, controls(x.compensating ?? [])],
               [c.status, word],
-              place(x.id),
+              ...place(x.id),
             ],
           },
           [t.control(x.control), ...x.assets.map(t.node)],
@@ -208,7 +213,7 @@ export function rowsOf(site: Site, tab: Tab): Row[] {
                 </bdi>,
               ],
               [c.status, word],
-              place(x.id),
+              ...place(x.id),
             ],
           },
           [t.control(x.control), ...(x.assets === 'all' ? [] : x.assets.map(t.node))],
@@ -240,7 +245,7 @@ export function rowsOf(site: Site, tab: Tab): Row[] {
               [c.guards, controls(x.controls)],
               [c.residual, score(x.residual)],
               [c.claim, word],
-              place(x.id),
+              ...place(x.id),
             ],
           },
           [t.node(x.asset), ...x.controls.map(t.control)],
