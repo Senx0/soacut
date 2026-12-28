@@ -14,11 +14,43 @@
 </p>
 
 <p align="center">
-  A project by <a href="https://github.com/Senx0"><b>Senx0</b></a> · <a href="https://www.linkedin.com/in/salma-ahmad-/"><b>LinkedIn</b></a>
+  A project by <a href="https://github.com/Senx0"><b>Senx0</b></a> · <a href="https://www.linkedin.com/in/salma-ahmad-/"><b>LinkedIn</b></a> · <a href="README.ar.md"><b>العربية</b></a>
+</p>
+
+<h2 align="center">SOACUT has a website. Open it and use it now</h2>
+
+<h3 align="center"><a href="https://senx0.github.io/soacut/?lang=en">https://senx0.github.io/soacut</a></h3>
+
+<p align="center">
+  This link opens SOACUT itself in your browser: the whole tool, not a page about it.<br>
+  It is free, with nothing to install and no account, and your records never leave your browser.
 </p>
 
 <p align="center">
-  <a href="https://senx0.github.io/soacut/?lang=en"><b>Live demo</b></a> ·
+  <a href="https://senx0.github.io/soacut/?lang=en"><img src="docs/images/website-en.png" width="100%" alt="The website in a browser, at senx0.github.io/soacut. It shows the logo, the six letters of the name with the word that each one stands for, one sentence on what the tool does, and two buttons, Test your company and See an example."></a>
+</p>
+
+| On the website | What you get there |
+|---|---|
+| **[See an example](https://senx0.github.io/soacut/?lang=en#/example)** | The finished result of a fictional company: what an attacker can reach, by which way, and what closes it |
+| **[Test your company](https://senx0.github.io/soacut/?lang=en#/company)** | Your own result. Start from a ready-made company like yours, or attach your Excel or Word file |
+| **[Follow the guide](https://senx0.github.io/soacut/?lang=en#/guide)** | How to build an ISMS in 15 steps, each with the file that it fills |
+
+<h2 align="center">It also opens on your own computer</h2>
+
+<p align="center">
+  The same tool, with the same answers, as a menu in a terminal window. On Windows a double click opens it, and the arrow keys and Enter do the rest. <a href="#quick-start"><b>Install it in three steps</b></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/demo-still.png">
+    <img src="docs/images/demo.png" width="100%" alt="The terminal menu, step by step: the first page with its three steps, then the example with its four targets, then the open path to the payroll system through three controls that are all marked implemented, then the three changes that would each cut it, then what the first change does to every target.">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://senx0.github.io/soacut/?lang=en"><b>Open the website</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="#the-terminal-menu">Terminal menu</a> ·
   <a href="#the-website">Website</a> ·
@@ -33,14 +65,7 @@
   <a href="README.ar.md">العربية</a>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/demo-still.png">
-    <img src="docs/images/demo.png" width="100%" alt="The terminal menu, step by step: the result for four targets, then the open path to the payroll system through three controls that are all marked implemented, then the three changes that would each cut it, then what the first change does to every target.">
-  </picture>
-</p>
-
-**No scanner, no agent, no account, no AI.** Seven text files go in, one answer comes out, and nothing leaves your computer. The same files and the same date always give the same answer. There is a menu for the terminal, a website, plain commands for scripts, and a check for pull requests, in English and in Arabic, all running on one engine.
+**No scanner, no agent, no account, no AI.** Your records go in, as one Excel file if you like, one answer comes out, and nothing leaves your computer. The same files and the same date always give the same answer. There is a menu for the terminal, a website, plain commands for scripts, and a check for pull requests, in English and in Arabic, all running on one engine.
 
 ## The problem, in one story
 
@@ -112,23 +137,35 @@ For each of the assets that matter most to you, three answers:
 
 **With nothing to install:** open the [website](https://senx0.github.io/soacut/?lang=en) and press **Test your company**. You can [fill in or attach your records](#give-it-your-company) there, and they never leave your browser.
 
-**On your own computer,** with the terminal menu and the commands, you need [Node.js](https://nodejs.org) 22.12 or newer and [Git](https://git-scm.com). There is no account, no database, and no key.
+**On your own computer,** SOACUT opens in a terminal window with a menu in it. There is no command to type: every page tells you what you can do.
+
+1. Install [Node.js](https://nodejs.org/en/download), version 22.12 or newer. It is free. Open the file you downloaded, and press **Next** until it is done.
+2. [Download SOACUT](https://github.com/Senx0/soacut/archive/refs/heads/main.zip) and unpack it: right-click the ZIP file, then choose **Extract All**.
+3. In the new folder, double-click **SOACUT**. If Windows asks first, choose **Run**, or **More info** and then **Run anyway**.
+
+On a Mac or on Linux, open a terminal in that folder and run `npm start` instead of step 3.
+
+The first start takes a minute or two, because it downloads the parts it is built from. After that it opens at once, with or without the internet. There is no account, no database, and no key.
+
+Now choose what fits you:
+
+| You have | Choose |
+|---|---|
+| no file yet | **Test your company**, then **No, give me one to fill in**. An Excel file for a company like yours appears on your desktop. Change what differs and save it, and the result shows up by itself. |
+| records in Excel, Word, or CSV | **Test your company**, then **Yes, I have a file or a folder**. Or drag the file, or its whole folder, into the window. |
+| five minutes to look around | **See an example**, then **Payroll system**, and you are looking at the story above. |
+
+### With Git and with commands
 
 ```sh
 git clone https://github.com/Senx0/soacut.git
 cd soacut
-npm install
 npm start
 ```
 
-The first `npm start` builds the project, asks for your language, and opens the menu on the fictional company. Choose **See the result**, then **Payroll system**, and you are looking at the story above.
-
-No Git? Press **Code** and then **Download ZIP** on GitHub, unpack it, open a terminal in that folder, and run the last two lines.
-
-**Make `soacut` a command** that works in every folder. Once, inside the project:
+**Make `soacut` a command** that works in every folder. Once, inside the project, after the first start:
 
 ```sh
-npm run build
 npm link -w @soacut/cli
 ```
 
@@ -136,9 +173,10 @@ The examples below use it. If you would rather not link anything, `node packages
 
 | You want | Run |
 |---|---|
-| the menu in your terminal, with the arrow keys | `npm start`, or `soacut` |
+| the menu | a double click on **SOACUT**, or `npm start`, or `soacut` |
+| the menu, on your own file | `soacut company.xlsx`, or drop the file on **SOACUT** |
 | the website, on the fictional company | `npm run dev`, then open <http://localhost:5173/?lang=en> |
-| the website, on your own files | `soacut ui my-company` |
+| the website, on your own files | `soacut ui company.xlsx` |
 | one answer from one command | `soacut check examples/baydar` |
 | a check on every pull request | [the GitHub action](#in-pull-requests) |
 
@@ -149,13 +187,7 @@ The website runs until you press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
 <br>
 
-Update to the latest version:
-
-```sh
-git pull
-npm install
-npm run build
-```
+Update to the latest version: download the ZIP file again, or run `git pull`. Then open SOACUT with a double click or with `npm start`, and it gets the new version ready by itself.
 
 Remove it completely: run the line below, then delete the project folder and the settings folder (`~/.config/soacut`, or `%APPDATA%\soacut` on Windows).
 
@@ -167,18 +199,37 @@ npm unlink -g @soacut/cli
 
 ## The terminal menu
 
-`npm start`, or `soacut` alone. The arrow keys and Enter do everything, so there is nothing to memorise.
+Double-click **SOACUT**, or run `npm start`, or `soacut` alone. The arrow keys and Enter do everything, so there is nothing to memorise.
 
-![The first page of the terminal menu: the SOACUT wordmark, the name of the fictional company, the sentence The path is open to 2 targets, and eight choices from See the result to Quit.](docs/images/terminal-en.png)
+![The first page of the terminal menu: the SOACUT wordmark, three numbered steps from an Excel file to the result, and five choices from Test your company to Quit.](docs/images/terminal-en.png)
+
+| Choose | And you get |
+|---|---|
+| **Test your company** | Your own result, from a file or a folder that you have, or from a ready Excel file that it makes for you. From then on the first choice is **Open your company** |
+| **See an example** | The full result of the fictional company |
+| **How to use it** | The idea, what the three words of a result mean, and the keys, on one page |
+
+### It reads the files you have
+
+| You give it | What it does with it |
+|---|---|
+| Excel (`.xlsx`, `.xlsm`), Word (`.docx`), CSV, or TSV | Finds the tables of the records by their column headings, in English or in Arabic. Sheets and columns can be in any order, in one file or in several |
+| JSON or YAML | Reads the seven files, apart or all in one |
+| A whole folder, or a ZIP file | Takes every file of the company in it, and says so when something was left out. With several companies in it, it asks which one |
+
+- **If something is wrong in the file,** the page names the sheet and the row, and says what to write there. Fix it in Excel and save it, and the page reads it again by itself. You do not have to close Excel.
+- **If the file cannot be read at all,** the page says why, such as a password or an old format, and what to do about it.
+- **A date that can be read in two ways,** such as `01/02/2027`, is never guessed. Another date in the same file settles it, or the page asks you to write it out.
+
+### What the result answers
 
 | Choose | And it answers |
 |---|---|
-| **See the result** | Which targets can an attacker reach? Pick one to walk its path, to read why each control holds or not, and to see what every fix would change. |
-| **Try an exception** | What would this exception open, and which control could stand in for it? |
-| **Timeline** | Which end date changes something in the next 90, 180, or 365 days? |
-| **Open the website** | Opens the same company in your browser. |
-| **Use your own company** | Creates the seven files for you, or opens a folder that you already have. |
-| **What the words mean** | Control, asset, target, exception, evidence: nine words, one sentence each. |
+| **any target** | How does an attacker reach it? Then **How to close this path**: the fewest changes, what each of them would do, and what to write in your file once it is done, cell by cell. |
+| **Close every target at once** | Which are the fewest changes that close all of them? |
+| **Records that need attention** | Which risk scores do not match the paths, and which dates ran out or are about to? |
+| **Save the report** | A Word file on your desktop, to share. |
+| **More tools** | **Try an exception:** what would it open, and which control could stand in for it? **Timeline:** which end date changes something in the next 90, 180, or 365 days? **Open the website:** the same company, in your browser. |
 
 | Key | What it does |
 |---|---|
@@ -188,8 +239,7 @@ npm unlink -g @soacut/cli
 | any letter or number | filter a long list, such as the controls |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | leave, from anywhere. <kbd>Q</kbd> does the same, except in a list that you filter by typing |
 
-- It reads your files again on every page, so you can edit them in another window while it is open. It never writes to them.
-- With your own files, it prints the matching command under each answer. That way you learn the commands by using the menu.
+- It reads your file again on every page and every time you save it, so you can work on it in Excel while the menu is open. It never writes to it. A ready file or a report is always a new file.
 - It fits a window of 80 by 24, follows the window when you resize it, and works with all colours, 256, 16, or none (`NO_COLOR`).
 - It asks for your language the first time and remembers it. Arabic letters are joined and run from right to left, even in terminals that cannot do that by themselves.
 
@@ -199,12 +249,10 @@ It is [online](https://senx0.github.io/soacut/?lang=en), with nothing to install
 
 ```sh
 npm run dev              # the fictional company
-soacut ui my-company     # your own files, on this computer only
+soacut ui company.xlsx   # your own files, on this computer only
 ```
 
 It opens in Arabic the first time. Press **English** at the top, and it remembers.
-
-![The front page of the website: the logo, the six letters of the name with the word that each one stands for, one sentence on what the tool does, and two buttons, Test your company and See an example.](docs/images/home-en.png)
 
 | Page | What it is for |
 |---|---|
@@ -231,7 +279,7 @@ What you write is kept through a refresh and gone when you close the tab, so **s
 
 ### Read the result
 
-The example and your own company have the same pages. **Results** is the picture near the top of this README. It goes on with the plan that closes every target, and with the risk scores that do not match the records.
+The example and your own company have the same pages. **Results** is the picture under [the story of Baydar Retail](#the-problem-in-one-story). It goes on with the plan that closes every target, and with the risk scores that do not match the records.
 
 <table>
   <tr>
@@ -279,24 +327,24 @@ BETTER  Payroll system: OPEN -> CLOSED
 No change: Code repository
 ```
 
-One change, and three of the four targets are better off. Your files are never touched. When you do approve an exception, the menu hands you the finished record to paste into `exceptions.yaml`. The website does the same, or adds it to the company that you are filling in there.
+One change, and three of the four targets are better off. Your files are never touched. When you do approve an exception, the menu shows you the row to add to your table, or the finished record to paste into `exceptions.yaml`. The website does the same, or adds it to the company that you are filling in there.
 
 ## Every command
 
 | Command | What it does |
 |---|---|
-| `soacut` | Opens the menu |
-| `soacut check [folder]` | Every target, its path, and the fewest changes that cut it |
-| `soacut validate [folder]` | Checks the files only, and names the file and line of every mistake |
-| `soacut explain CONTROL@ASSET [folder]` | Why one control counts on one asset, or does not |
-| `soacut try [folder] --exception CONTROL@ASSET` | What an exception would open. Add a substitute after a colon: `A.8.16@backups:A.8.2` |
-| `soacut try [folder] --fix CONTROL@ASSET` | What a fix would improve |
-| `soacut forecast [folder]` | What changes by itself as evidence and exceptions run out |
-| `soacut diff BEFORE AFTER` | Compares two folders, and says what got better or worse |
-| `soacut init [folder]` | Creates the seven files, ready to fill in. It never writes over existing ones |
-| `soacut ui [folder]` | Opens the website on your own files, on this computer only |
+| `soacut [company]` | Opens the menu, on your company if you name it |
+| `soacut check [company]` | Every target, its path, and the fewest changes that cut it |
+| `soacut validate [company]` | Checks the files only, and names the place of every mistake: the sheet and row, or the file and line |
+| `soacut explain CONTROL@ASSET [company]` | Why one control counts on one asset, or does not |
+| `soacut try [company] --exception CONTROL@ASSET` | What an exception would open. Add a substitute after a colon: `A.8.16@backups:A.8.2` |
+| `soacut try [company] --fix CONTROL@ASSET` | What a fix would improve |
+| `soacut forecast [company]` | What changes by itself as evidence and exceptions run out |
+| `soacut diff BEFORE AFTER` | Compares two companies, or one before and after, and says what got better or worse |
+| `soacut init [name]` | Creates a company to fill in: a folder with the seven files, or one file if the name ends in `.xlsx` or `.docx`. It never writes over existing ones |
+| `soacut ui [company]` | Opens the website on your own files, on this computer only |
 
-`[folder]` is where the seven files are. Leave it out, and SOACUT uses the folder you are in if it holds an `org.yaml`, and `isms` if it does not. `CONTROL@ASSET` is a control number and the `id` of an asset, such as `A.8.5@vpn-contractors`.
+`[company]` is an Excel, Word, CSV, JSON, YAML, or ZIP file, several of them, or the folder that they are in. Leave it out, and SOACUT uses the folder you are in if it holds an `org.yaml`, and `isms` if it does not. `CONTROL@ASSET` is a control number and the `id` of an asset, such as `A.8.5@vpn-contractors`.
 
 | Option | Works with | Meaning |
 |---|---|---|
@@ -426,7 +474,7 @@ The JSON holds the full analysis: every target with its path and plans, the stat
 
 Start with one target and the few ways that lead to it. You can have a first honest answer today, long before the picture is complete.
 
-On the website you can do all of it [without writing a file by hand](#give-it-your-company). This part is about the files themselves: for the terminal, for Git, and for pull requests.
+The [menu](#the-terminal-menu) gives you an Excel file to fill in, and the [website](#give-it-your-company) a form. This part is about the text files that hold the same records: for Git, for pull requests, and for seeing how it all works.
 
 ```console
 $ soacut init my-company
@@ -650,11 +698,11 @@ The full report is in the summary of the job. Taking a target off the list count
 
 Nothing.
 
-- The engine has no network code. The commands and the menu read your files from the disk and never write to them.
+- The engine has no network code. The commands and the menu read your files from the disk and never write to them. Only the first start uses the internet, to download the libraries that SOACUT is built from.
 - The website asks for nothing outside its own address: no analytics, no external fonts, no external scripts. The built version carries a content security policy that has the browser enforce it.
 - What you fill in or attach on the website stays in that browser tab. A refresh keeps what you filled in, and closing the tab removes it, unless you have the browser reopen that tab.
 - `soacut ui` listens on `127.0.0.1` only, is read-only, and refuses requests made under any other host name, so a page you visit cannot reach your files through it.
-- The menu keeps one small file with your language and the last folder you opened. Nothing from your records goes into it.
+- The menu keeps one small file with your language and the place of the company you opened last. Nothing from your records goes into it.
 
 ## What it does not do
 
@@ -676,7 +724,7 @@ Nothing.
 
 <br>
 
-No. On the website you fill in forms, or a template in Excel or Word, and it writes the seven files for you. Download them as YAML on the day you want them in Git, in the terminal, or in a pull request.
+No. The menu and the website both read Excel, Word, and CSV, and both give you a ready file to fill in. YAML is for the day you want your records in Git and checked in every pull request. The website saves any company that way too.
 
 </details>
 
@@ -756,17 +804,22 @@ The sample company takes less than a millisecond. The time grows with the size o
 
 | You see | Do this |
 |---|---|
-| `soacut` is not recognised, or not found | In the project folder, run `npm run build` first and `npm link -w @soacut/cli` after it. The other way round creates no command. |
+| Windows does not want to open **SOACUT** | Choose **More info**, then **Run anyway**. Without such a button: right-click the ZIP file, choose **Properties**, tick **Unblock**, and unpack it again. |
+| `Unpack the ZIP file first` | **SOACUT** was opened from inside the ZIP file. Right-click the ZIP file, choose **Extract All**, and open it in the new folder. |
+| A page about Node.js in the browser | Node.js is missing or too old. The page says how to install it. |
+| `SOACUT is not ready yet` | The first start could not download what it needs. Check the internet connection, and open it again. |
+| `soacut` is not recognised, or not found | In the project folder, run `npm start` once, and `npm link -w @soacut/cli` after it. The other way round creates no command. |
 | `EACCES` while linking | Your Node.js was installed for the whole system, and `npm` may not write there. Skip the link, and use `node packages/cli/dist/soacut.mjs` from the project folder. |
 | `running scripts is disabled on this system` | PowerShell is refusing to start `npm`. Use Command Prompt, or write `npm.cmd` and `soacut.cmd` in place of `npm` and `soacut`. |
 | `SOACUT needs Node 22.12 or newer` | Install the current version from [nodejs.org](https://nodejs.org). |
-| `Folder not found: isms` | You are not in the folder that holds it. Name the folder in the command, or create one with `soacut init`. |
+| `Folder not found: isms` | You are not in the folder that holds it. Name the file or the folder in the command, or create one with `soacut init`. |
 | `controls.yaml:65  error  BAD_VALUE` | There is a mistake on that line of that file, and the message says what was expected there. |
 | `Port 4173 is already in use` | Pick another one: `soacut ui my-company --port 4200`. |
 | `The website is not built` | Run `npm run build`. |
+| Arabic letters that look cut or broken | The terminal inside an editor or another program may have no font for them. Open **SOACUT** with a double click, or use Windows Terminal. |
 | A list of commands instead of the menu | The menu needs a real terminal window. In a script or a log, use a command. |
 | The website is in Arabic | Press **English** at the top. It remembers. |
-| `This format cannot be read here` | It is an old or foreign format, such as `.xls` or PDF. Save it as `.xlsx`, `.docx`, or `.csv` from its program, and attach that. |
+| `This format cannot be read` | It is an old or foreign format, such as `.xls` or PDF. Save it as `.xlsx`, `.docx`, or `.csv` from its program, and open that. |
 
 ## Working on the code
 
@@ -785,7 +838,7 @@ Build before you test. `e2e`, `look`, and `images` need `npx playwright install 
 
 | Folder | What is in it |
 |---|---|
-| [`packages/core`](packages/core) | The engine: it reads the files, decides, and explains. No Node code and no browser code |
+| [`packages/core`](packages/core) | The engine: it reads the files in every format, decides, and explains. No Node code and no browser code |
 | [`packages/cli`](packages/cli) | The commands, the terminal menu, and the local server |
 | [`packages/web`](packages/web) | The website. It runs on React, yaml, and fflate, and nothing else |
 | [`examples/baydar`](examples/baydar) | The fictional company, with the exact output that the tests expect |

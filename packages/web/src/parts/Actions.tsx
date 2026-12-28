@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { analyze, markdownReport } from '@soacut/core'
-import { download, FORMATS } from '../pick.ts'
+import { analyze, FORMATS, markdownReport } from '@soacut/core'
+import { download } from '../pick.ts'
 import { prepare, saveReport, saveTables } from '../saving.ts'
 import { tablesIn, useApp, useSite } from '../store.tsx'
 import { Menu } from './ui.tsx'
@@ -60,9 +60,7 @@ export function SaveMenu({ main }: { main?: boolean }) {
             onClick={() => {
               close()
               save(
-                saveTables(tablesIn(company), format, 'soacut-company', lang, s).then(() =>
-                  dispatch({ type: 'saved' }),
-                ),
+                saveTables(tablesIn(company), format, 'soacut-company', lang).then(() => dispatch({ type: 'saved' })),
               )
             }}
           >

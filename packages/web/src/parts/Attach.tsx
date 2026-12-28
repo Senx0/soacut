@@ -5,13 +5,14 @@ import {
   tablesOf,
   type Lang,
   type Origin,
+  type Picked,
   type Problem,
   type SheetKey,
   type Tables,
   type Trouble,
 } from '@soacut/core'
 import { tabOf, troublePlace } from '../logic.ts'
-import { fromDrop, fromInput, type Picked } from '../pick.ts'
+import { fromDrop, fromInput } from '../pick.ts'
 import { pageLink } from '../route.ts'
 import { openPicked } from '../saving.ts'
 import { useApp, type Company, type Strings } from '../store.tsx'

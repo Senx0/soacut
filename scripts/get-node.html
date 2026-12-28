@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- SOACUT.cmd opens this page on a computer without Node, or with an old one. It needs nothing from the network. -->
+<html lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOACUT: Node.js</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        background: #0e2a20;
+        color: #fff;
+        font:
+          18px/1.7 'Segoe UI',
+          Tahoma,
+          Arial,
+          sans-serif;
+      }
+      header,
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      header {
+        margin-bottom: 32px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #2fb581;
+      }
+      header span {
+        color: #ff6b3d;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+        gap: 48px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        line-height: 1.4;
+      }
+      p {
+        margin: 0;
+        color: #b9cfc3;
+      }
+      ol {
+        margin: 24px 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+        counter-increment: step;
+      }
+      li::before {
+        content: counter(step) '.';
+        font-weight: 700;
+        color: #2fb581;
+      }
+      a {
+        display: inline-block;
+        padding: 12px 24px;
+        background: #147a55;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:hover,
+      a:focus-visible {
+        outline: 2px solid #2fb581;
+      }
+    </style>
+  </head>
+  <body>
+    <header dir="ltr">SOA<span>CUT</span></header>
+    <main>
+      <section dir="rtl">
+        <h1>SOACUT يحتاج برنامجاً مجانياً اسمه <bdi>Node.js</bdi></h1>
+        <p>تثبّته مرة واحدة فقط. إذا كان مثبّتاً عندك فنسخته قديمة، وهذه الخطوات تحدّثه.</p>
+        <ol>
+          <li>
+            <span>افتح صفحة التحميل، واضغط <bdi>Windows Installer (.msi)</bdi>.</span>
+          </li>
+          <li><span>افتح الملف الذي نزل، واضغط Next حتى النهاية.</span></li>
+          <li><span>ارجع إلى مجلد SOACUT، واضغط مرتين على الملف الذي اسمه SOACUT.</span></li>
+        </ol>
+        <a href="https://nodejs.org/en/download">افتح صفحة التحميل</a>
+      </section>
+      <section dir="ltr" lang="en">
+        <h1>SOACUT needs a free program called Node.js</h1>
+        <p>You install it once. If you already have it, yours is too old, and these steps update it.</p>
+        <ol>
+          <li><span>Open the download page and choose Windows Installer (.msi).</span></li>
+          <li><span>Open the file you downloaded, and press Next until it is done.</span></li>
+          <li><span>Go back to the SOACUT folder and double-click the file called SOACUT.</span></li>
+        </ol>
+        <a href="https://nodejs.org/en/download">Open the download page</a>
+      </section>
+    </main>
+  </body>
+</html>

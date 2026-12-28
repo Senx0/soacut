@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
-import { emptyTables, READY_KEYS, readyTables, readyWords, say, type ReadyKey } from '@soacut/core'
+import {
+  emptyTables,
+  FORMATS,
+  READY_KEYS,
+  readyTables,
+  readyWords,
+  say,
+  type Format,
+  type ReadyKey,
+} from '@soacut/core'
 import { plainReport } from '../logic.ts'
 import { Attach } from '../parts/Attach.tsx'
 import { SaveMenu } from '../parts/Actions.tsx'
-import { FORMATS, type Format } from '../pick.ts'
 import { pageLink } from '../route.ts'
 import { prepare, saveReport, saveTables } from '../saving.ts'
 import { tablesIn, useApp } from '../store.tsx'
@@ -124,7 +132,7 @@ export default function Start() {
             <button
               type="button"
               className="button"
-              onClick={() => save(saveTables(tables(template), format, `soacut-${template}`, lang, s))}
+              onClick={() => save(saveTables(tables(template), format, `soacut-${template}`, lang))}
             >
               {s.company.download}
             </button>

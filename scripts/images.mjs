@@ -1,20 +1,18 @@
 // Takes the README pictures from the built site and from the terminal menu itself, so they always show the real thing.
 // Run: npm run build, then npm run images.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { crc32 } from 'node:zlib'
 import { browser, drawTerminal, fillIn, openSite } from './pictures.mjs'
 
 /** The pages of the site in the README files: their address on it, and how much of each one shows. */
 const SITE = {
   ar: {
-    home: ['', 632],
     results: ['example?target=payroll', 1360],
     company: ['company', 1124],
     data: ['company/data/connections', 1225],
     try: ['example/try', 1126],
   },
   en: {
-    home: ['', 632],
     results: ['example?target=payroll', 1360],
     company: ['company', 1254],
     data: ['company/data/connections', 1225],
@@ -24,13 +22,17 @@ const SITE = {
     records: ['example/records/exceptions', 1100],
   },
 }
+/** Where GitHub publishes the site of this repository, as it stands in the address bar. */
+const [OWNER, NAME] = JSON.parse(readFileSync('package.json', 'utf8')).repository.replace('github:', '').split('/'),
+  ADDRESS = `${OWNER.toLowerCase()}.github.io/${NAME}`
 /** The moving picture: the keys that are pressed, one step at a time, and how long each page stays, in seconds. */
 const DEMO = [
-  [null, 2.5],
-  ['down', 1.5],
-  ['enter', 5],
-  ['enter', 3],
-  ['enter', 4.5],
+  [[], 3.5],
+  [['down', 'enter'], 2.5],
+  [['down'], 1.5],
+  [['enter'], 5],
+  [['enter'], 3],
+  [['enter'], 4.5],
 ]
 const names = []
 mkdirSync('docs/images', { recursive: true })
@@ -50,6 +52,38 @@ async function finish(png, name, line) {
 function save(png, name) {
   writeFileSync(`docs/images/${name}.png`, png)
   names.push(name)
+}
+
+/** The front page of the site in the window of a browser, so that one look says what the link beside it opens. */
+async function website(lang) {
+  const page = await openSite({ lang, width: 1184, height: 592, scale: 1.5 }),
+    front = (await page.screenshot()).toString('base64')
+  await page.setViewportSize({ width: 1280, height: 744 })
+  // Drawn on the page itself, because the font and the colours are there already.
+  await page.evaluate(
+    ([front, address]) => {
+      document.body.innerHTML = `
+        <style>
+          .around { position: fixed; inset: 0; padding: 48px; background: var(--night) }
+          .window { overflow: hidden; border-radius: 14px }
+          .bar { display: flex; gap: 10px; align-items: center; height: 56px; padding: 0 20px; background: var(--rule) }
+          .bar i { width: 14px; height: 14px; border-radius: 50%; background: var(--edge) }
+          .bar b { flex: 1; margin-inline: 14px 86px; border-radius: 18px; background: var(--sheet);
+                   font: 500 21px/36px var(--font); text-align: center; color: var(--ink) }
+          .window img { display: block; width: 1184px }
+        </style>
+        <div class="around">
+          <div class="window">
+            <div class="bar"><i></i><i></i><i></i><b dir="ltr">${address}</b></div>
+            <img src="data:image/png;base64,${front}">
+          </div>
+        </div>`
+      return document.querySelector('img').decode()
+    },
+    [front, ADDRESS],
+  )
+  await finish(await page.screenshot(), `website-${lang}`)
+  await page.close()
 }
 
 /** One moving PNG out of still ones of the same size. It repeats for ever. */
@@ -91,6 +125,7 @@ function animate(frames) {
 }
 
 for (const lang of ['ar', 'en']) {
+  await website(lang)
   for (const [name, [address, height]] of Object.entries(SITE[lang])) {
     const own = address.startsWith('company/'),
       page = await openSite({ lang, page: own ? 'company' : address, width: 1280, height, scale: 1.5 })
@@ -111,14 +146,14 @@ for (const [name, width] of Object.entries({ owner: 880, 'owner-phone': 360 })) 
   await page.close()
 }
 
-const keys = ['enter'],
+const keys = [],
   frames = []
-for (const [key, seconds] of DEMO) {
-  if (key) keys.push(key)
+for (const [pressed, seconds] of DEMO) {
+  keys.push(...pressed)
   frames.push([await finish(await drawTerminal({ lang: 'en', keys, columns: 100, rows: 30, height: 26 })), seconds])
 }
 save(animate(frames), 'demo')
-save(frames[2][0], 'demo-still') // for readers who turned motion off
+save(frames[3][0], 'demo-still') // for readers who turned motion off
 
 await browser.close()
 console.log(`${names.length} pictures in docs/images: ${names.join(', ')}`)

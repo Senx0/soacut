@@ -1,4 +1,4 @@
-import type { Grid } from '@soacut/core'
+import type { Grid } from '../grids.ts'
 import { escape, walk } from './xml.ts'
 import { officeParts, pack } from './zip.ts'
 
@@ -169,7 +169,7 @@ function readPage(xml: string, shared: string[], shift: number): string[][] {
             ? 'TRUE'
             : 'FALSE'
           : // Workbooks from old Macs count days from 1904.
-            shift && /^\d{5}$/.test(value) && type === undefined
+            shift && /^\d{5}(\.\d+)?$/.test(value) && (type === undefined || type === 'n')
             ? String(Number(value) + shift)
             : value
     if (text && column >= 0 && column < 200) {

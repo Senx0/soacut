@@ -1,7 +1,8 @@
-import type { Depth } from './look.ts'
+import type { Depth, Letters } from './look.ts'
 
-/** What the user did. A letter, a digit, or a pasted text comes as { text }. */
-export type Key = 'up' | 'down' | 'enter' | 'back' | 'erase' | 'first' | 'last' | 'stop' | 'resize' | { text: string }
+/** What the user did. A letter, a digit, or a pasted text comes as { text }, and changed says that a watched file did. */
+export type Key =
+  'up' | 'down' | 'enter' | 'back' | 'erase' | 'first' | 'last' | 'stop' | 'resize' | 'changed' | { text: string }
 
 /** The window as the pages see it, so the tests can stand in for a real one. */
 export interface Screen {
@@ -10,6 +11,8 @@ export interface Screen {
   readonly depth: Depth
   /** Whether it turns Arabic around by itself, or null when it does not say. */
   readonly turns: boolean | null
+  /** What it gets for Arabic. */
+  readonly letters: Letters
   /** Draws a page from the top of the window. The tail is the part that changes while the user moves. */
   show(head: string[], tail: string[], blank: string): void
   /** Draws the tail again in its place. */
@@ -18,6 +21,8 @@ export interface Screen {
   over(lines: string[]): void
   /** Waits for the next key. With a time limit it gives up and returns null. */
   key(limit?: number): Promise<Key | null>
+  /** Sends the key "changed" whenever this gives another answer, until it is told to watch nothing. */
+  watch(look: (() => string) | null): void
 }
 
 const NAMES: Record<string, Key> = {
@@ -65,6 +70,15 @@ export function turnsArabic(env: NodeJS.ProcessEnv = process.env): boolean | nul
     plain = known.some((k) => env[k]) || ['vscode', 'WezTerm'].includes(env.TERM_PROGRAM ?? '')
   return plain || process.platform === 'win32' ? false : null
 }
+/**
+ * The two windows of Windows join typed letters by themselves. Programs with a terminal of their own say who they are,
+ * and many of those treat letters of one colour as one text and turn it around, so there each letter gets its own.
+ * In doubt on Windows it is one of the two, because the older one draws boxes for signs.
+ */
+export function lettersFor(env: NodeJS.ProcessEnv = process.env, system: string = process.platform): Letters {
+  if (['TERM_PROGRAM', 'TERMINAL_EMULATOR', 'ALACRITTY_WINDOW_ID'].some((k) => env[k])) return 'apart'
+  return system === 'win32' || env.WT_SESSION ? 'typed' : 'signs'
+}
 
 /**
  * The real window. Pages are drawn over each other from the top, so the history keeps only what was there before
@@ -75,7 +89,28 @@ export class Terminal implements Screen {
   private waiting: ((key: Key) => void) | null = null
   private tail = 0
   private fresh = true
-  private readonly onData = (data: string) => readKeys(data).forEach((k) => this.push(k))
+  private watching: ReturnType<typeof setInterval> | undefined
+  /** Letters wait for a moment, because a file that is dragged into the window arrives as typing, often in pieces. */
+  private typed = ''
+  private pause: ReturnType<typeof setTimeout> | undefined
+  private readonly onData = (data: string) => {
+    for (const key of readKeys(data)) {
+      if (typeof key === 'object') {
+        this.typed += key.text
+        continue
+      }
+      // The line break at the end of a pasted line is a part of it, not an answer to the next page.
+      const pasted = [...this.typed].length > 1
+      this.settle()
+      if (!pasted || key !== 'enter') this.push(key)
+    }
+    clearTimeout(this.pause)
+    if (this.typed) this.pause = setTimeout(() => this.settle(), 40)
+  }
+  private settle(): void {
+    if (this.typed) this.push({ text: this.typed })
+    this.typed = ''
+  }
   private readonly onResize = () => {
     this.fresh = true
     this.push('resize')
@@ -103,6 +138,7 @@ export class Terminal implements Screen {
     return process.stdout.getColorDepth() as Depth
   }
   readonly turns = turnsArabic()
+  readonly letters = lettersFor()
   private push(key: Key): void {
     if (this.waiting) {
       const give = this.waiting
@@ -126,6 +162,21 @@ export class Terminal implements Screen {
         done(key)
       }
     })
+  }
+  watch(look: (() => string) | null): void {
+    clearInterval(this.watching)
+    if (!look) return
+    let settled = look(),
+      last = settled
+    this.watching = setInterval(() => {
+      const now = look()
+      // Programs save in steps. It counts once two looks in a row see the same.
+      if (now !== settled && now === last) {
+        settled = now
+        this.push('changed')
+      }
+      last = now
+    }, 400)
   }
   show(head: string[], tail: string[], blank: string): void {
     const empty = Math.max(0, this.rows - head.length - tail.length)
@@ -152,6 +203,7 @@ export class Terminal implements Screen {
     process.stdin.off('data', this.onData)
     process.stdin.off('end', this.onEnd)
     process.stdout.off('resize', this.onResize)
+    this.watch(null)
     process.stdin.pause()
     this.restore()
     process.stdout.write('\r\n')

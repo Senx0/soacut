@@ -2,6 +2,8 @@
  * Arabic for terminals. Most of them draw every letter alone and from left to right, so the text comes out broken.
  * Here the letters are joined and the line is put in the order the eye sees, and the terminal only has to print it.
  * A few terminals turn Arabic around by themselves. For those, the words stay as they are read, and only their order is set.
+ * The windows of Windows join typed letters by themselves, once they stand in the order the eye sees. For those, the
+ * letters stay as they are typed: the signs for joined letters come from another font there, and they cover each other.
  */
 
 // Each letter: its form when alone. The final, initial, and middle forms follow it, except where a letter never joins the next one.
@@ -45,30 +47,44 @@ const FORMS: Record<string, [alone: number, joinsNext: boolean]> = {
 }
 const LAM_ALEF: Record<string, number> = { آ: 0xfef5, أ: 0xfef7, إ: 0xfef9, ا: 0xfefb }
 const TATWEEL = 'ـ'
+/** Signs that are wider than a cell in those windows, after a letter that they would cover. */
+const COVERS = /\p{L}[ﺳﺴﺷﺸﺻﺼﺿﻀﻃﻄﻇﻈ]/u
 
-/** Joins the letters. Vowel marks go, because a terminal cell has no room for them. */
-export function shape(text: string): string {
-  const letters = [...text.replace(/[\u064B-\u065F\u0670]/g, '')]
+/**
+ * Joins the letters. Vowel marks go, because a terminal cell has no room for them.
+ * Where the window joins typed letters by itself, only lam with alef is a sign, and so are the letters that join it.
+ */
+export function shape(text: string, typed = false): string {
+  const read = [...text.replace(/[\u064B-\u065F\u0670]/g, '')]
   const joinsNext = (c: string | undefined) => c === TATWEEL || (c !== undefined && FORMS[c]?.[1] === true),
     joinsBefore = (c: string | undefined) => c === TATWEEL || (c !== undefined && c !== 'ء' && c in FORMS)
-  let out = ''
-  for (let i = 0; i < letters.length; i++) {
-    const c = letters[i]!,
+  let out = '',
+    joined = '' // the signs of letters that join each other, up to here
+  const add = (signs = !typed) => {
+    out += signs ? joined : joined.normalize('NFKC')
+    joined = ''
+  }
+  for (let i = 0; i < read.length; i++) {
+    const c = read[i]!,
       form = FORMS[c]
     if (!form) {
+      add()
       out += c
       continue
     }
-    const before = joinsNext(letters[i - 1]) && joinsBefore(c),
-      pair = c === 'ل' ? LAM_ALEF[letters[i + 1] ?? ''] : undefined
+    const before = joinsNext(read[i - 1]) && joinsBefore(c),
+      pair = c === 'ل' ? LAM_ALEF[read[i + 1] ?? ''] : undefined
+    if (!before) add()
     if (pair) {
+      add(!typed || !COVERS.test((out.at(-1) ?? '') + joined))
       out += String.fromCodePoint(pair + (before ? 1 : 0))
       i++
       continue
     }
-    const after = form[1] && joinsBefore(letters[i + 1])
-    out += String.fromCodePoint(form[0] + (before && after ? 3 : after ? 2 : before ? 1 : 0))
+    const after = form[1] && joinsBefore(read[i + 1])
+    joined += String.fromCodePoint(form[0] + (before && after ? 3 : after ? 2 : before ? 1 : 0))
   }
+  add()
   return out
 }
 
@@ -90,7 +106,7 @@ const ARABIC = '\\u0610-\\u06FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF', // without the c
   // of digits. Then everything else, one by one.
   UNITS =
     /\u2066([^\u2069]*)\u2069?|([A-Za-z0-9](?:(?:[\w./:@+-]|,(?=\d))*\w)?%?|[٠-٩۰-۹](?:[٠-٩۰-۹٫٬.,:/-]*[٠-٩۰-۹])?[%٪]?)|[^\u2069]/gu
-const isArabic = (text: string) => LETTER.test(text)
+const isArabic = (text: string): boolean => LETTER.test(text)
 const turn = (text: string) =>
   [...text]
     .reverse()
@@ -172,7 +188,7 @@ function turned(units: Unit[]): Run[] {
  * One line as stretches, in the order they are drawn from left to right. Latin words, codes, dates, and numbers keep
  * their own direction inside it, and so does anything between U+2066 and U+2069.
  */
-export function layout(text: string, rightToLeft: boolean): Run[] {
+export function layout(text: string, rightToLeft: boolean, typed = false): Run[] {
   if (!isArabic(text)) {
     const bare = text.replace(/[\u2066\u2069]/g, '')
     if (!rightToLeft) return [plain(bare)]
@@ -180,8 +196,8 @@ export function layout(text: string, rightToLeft: boolean): Run[] {
     const [, before = '', name = '', after = ''] = /^(\s*)([\s\S]*?)(\s*)$/.exec(bare)!
     if (/[A-Za-z]/.test(name)) return [plain(after + name + before)]
   }
-  const units = Array.from(shape(text).matchAll(UNITS), ([all, isolated, word]): Unit => {
-    if (isolated !== undefined) return { text: '', side: 'mark', inner: layout(isolated, false) }
+  const units = Array.from(shape(text, typed).matchAll(UNITS), ([all, isolated, word]): Unit => {
+    if (isolated !== undefined) return { text: '', side: 'mark', inner: layout(isolated, false, typed) }
     if (word !== undefined) return { text: word, side: /[A-Za-z]/.test(word) ? 'left' : 'number' }
     return { text: all, side: isArabic(all) ? 'right' : /\p{L}/u.test(all) ? 'left' : 'mark' }
   })
@@ -203,7 +219,28 @@ export function layout(text: string, rightToLeft: boolean): Run[] {
   }, [])
 }
 /** The line as a terminal that draws everything from left to right must print it. */
-export const visual = (text: string, rightToLeft: boolean): string =>
-  layout(text, rightToLeft)
+export const visual = (text: string, rightToLeft: boolean, typed = false): string =>
+  layout(text, rightToLeft, typed)
     .map((run) => (run.arabic ? turn(run.text) : run.text))
     .join('')
+
+/** A printed line in parts, every joined letter on its own. */
+export const apart = (line: string): string[] => line.match(/[\uFE80-\uFEFC]|[^\uFE80-\uFEFC]+/g) ?? []
+
+const HELPS = /[\u061B-\u0669\u066E-\u06FF]/
+/** The older window of Windows draws boxes for these, unless a letter or a digit from the Arabic keyboard is beside them. */
+export const needsHelp = (word: string): boolean => /[،٪\uFE80-\uFEFC]/.test(word) && !HELPS.test(word)
+/**
+ * A printed line word by word, each with the spaces after it, for windows that join typed letters. The older window of
+ * Windows draws text of one colour from its left edge and narrower than its cells, so every word is painted on its own.
+ * Only a word such as لا goes with the word beside it, which helps it.
+ */
+export function stretches(line: string): string[] {
+  const out: string[] = []
+  for (const word of line.match(/^ +|[^ ]+ */g) ?? []) {
+    const last = out.at(-1) ?? ''
+    if ((needsHelp(word) && HELPS.test(last)) || (needsHelp(last) && HELPS.test(word))) out[out.length - 1] += word
+    else out.push(word)
+  }
+  return out
+}

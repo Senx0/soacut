@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { PAGES } from '../../web/src/route.ts'
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url)),
   read = (file: string) => readFileSync(join(ROOT, file), 'utf8').replaceAll('\r\n', '\n'),
@@ -95,6 +96,17 @@ describe('the README', () => {
     expect(read('LICENSE')).toContain(`Copyright (c) ${OWNER.since} ${OWNER.name}\n`)
     for (const file of ['README.md', 'README.ar.md'])
       expect(read(file)).toContain(`[${OWNER.name}](https://github.com/${OWNER.name}) ([LinkedIn](${OWNER.linkedin}))`)
+  })
+  it('shows the address of the website before the first chapter, and links to pages that it has', () => {
+    const { repository } = JSON.parse(read('package.json')) as { repository: string },
+      [owner, name] = repository.replace('github:', '').split('/'),
+      site = `https://${owner!.toLowerCase()}.github.io/${name}`
+    for (const file of ['README.md', 'README.ar.md']) {
+      expect(read(file).split(/^## /m)[0]).toContain(`>${site}</a></h3>`)
+      const pages = [...read(file).matchAll(/github\.io\/[^)"]*#\/([^)"]*)/g)].map((m) => m[1]!)
+      expect(pages.length).toBeGreaterThan(2)
+      expect(pages.filter((page) => !PAGES.some((x) => x === page))).toEqual([])
+    }
   })
   it('counts the controls that can stop an attacker as the catalogue does', () => {
     const count = (guard: string | null) => CATALOG.filter((c) => c.guard === guard).length

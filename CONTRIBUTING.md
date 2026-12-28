@@ -23,7 +23,7 @@ npm run build
 npm test
 ```
 
-`npm run dev` opens the website and follows your edits. `npm start` opens the terminal menu, and needs `npm run build` after every edit.
+`npm run dev` opens the website and follows your edits. `npm start` opens the terminal menu, and builds everything again first if you changed something.
 
 ## Before you open a pull request
 

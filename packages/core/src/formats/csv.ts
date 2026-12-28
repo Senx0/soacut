@@ -1,4 +1,4 @@
-import type { Grid } from '@soacut/core'
+import type { Grid } from '../grids.ts'
 
 /** Excel reads a CSV file as UTF-8 only when it starts with this mark. */
 const MARK = '\ufeff'
@@ -21,6 +21,10 @@ export function decodeText(bytes: Uint8Array): string {
     return new TextDecoder('windows-1256').decode(bytes)
   }
 }
+
+/** An old kind of CSV file has no room for Arabic on many computers. Excel then writes a question mark for every letter. */
+export const lostLetters = (bytes: Uint8Array): boolean =>
+  (decodeText(bytes.subarray(0, 4096)).match(/\?{2,}/g) ?? []).length > 4
 
 export function readCsv(name: string, bytes: Uint8Array): Grid {
   const text = decodeText(bytes).replace(/^\ufeff/, ''),

@@ -9,6 +9,8 @@ import type { Lang } from './types.ts'
 export interface Grid {
   name: string
   rows: string[][]
+  /** The file it came from, when there may be several. */
+  file?: string
 }
 /** A column on paper. Records written in two languages get a second column for the English text. */
 export interface PaperColumn {
@@ -117,6 +119,9 @@ const pieces = (text: string): string[] =>
     .map((x) => x.trim())
     .filter(Boolean)
 const unique = (list: string[]): string => [...new Set(list)].join(', ')
+/** Is this the number of one control, and with a zero after it the number of another? */
+export const losesZero = (text: string): boolean =>
+  /^[5-8]\.\d$/.test(text) && CATALOG_BY_ID.has(`A.${text}`) && CATALOG_BY_ID.has(`A.${text}0`)
 
 export interface Lookup {
   /** The id behind the name of an asset or an entry point, or nothing when no record, or more than one, has it. */
@@ -129,6 +134,8 @@ export interface Lookup {
 export function readCell({ kind }: Column, raw: string, look: Lookup): string {
   const text = clean(raw),
     key = searchKey(text)
+  // In a cell of its own, Excel turns 8.10 into the number 8.1. Which of the two was meant is for the person to say.
+  if ((kind === 'control' || kind === 'controls') && losesZero(text)) return text
   const controls = (part: string): string[] => {
     const codes = part.match(CODE)
     return codes
@@ -157,7 +164,8 @@ export function readCell({ kind }: Column, raw: string, look: Lookup): string {
     case 'assets':
       return EVERY.has(key) ? look.assets.join(', ') : unique(assets())
     case 'control':
-      return controls(text)[0]!
+      // A record is about one control. If two are written the check asks, so that neither is lost.
+      return unique(controls(text))
     case 'controls':
       return NO.has(key) ? '' : unique(pieces(text).flatMap(controls))
     default:
@@ -188,7 +196,10 @@ interface Found {
   head: number
   columns: (string | undefined)[]
 }
-/** Which table a grid holds, by its headings. The name of the page only settles a tie, because people rename pages. */
+/**
+ * Which table a grid holds, by its headings. The name of the page only settles a tie, because people rename pages. One
+ * heading is not enough without it: many lists that have nothing to do with this have a column for the company's name.
+ */
 function recognise({ name, rows }: Grid): Found | null {
   let best: (Found & { score: number }) | null = null
   const named = SHEET_KEYS.find((k) =>
@@ -199,8 +210,7 @@ function recognise({ name, rows }: Grid): Found | null {
       const columns = cells.map((x) => HEADINGS[sheet].get(keyOf(x))),
         hits = new Set(columns.filter((x) => x !== undefined)).size,
         score = hits + (named === sheet ? 0.5 : 0)
-      if (hits >= Math.min(2, SHEETS[sheet].columns.filter((c) => c.required).length) && score > (best?.score ?? 0))
-        best = { sheet, head, columns, score }
+      if (hits >= (named === sheet ? 1 : 2) && score > (best?.score ?? 0)) best = { sheet, head, columns, score }
     }
   })
   return best
@@ -210,10 +220,18 @@ function recognise({ name, rows }: Grid): Found | null {
 export interface Origin {
   grid: string
   line: number
+  file?: string
+}
+/** Columns with something in them that were not read, because the templates have no such heading. */
+export interface Unread extends Origin {
+  columns: string[]
 }
 export interface ReadTables {
   tables: Tables
   origins: Record<SheetKey, Origin[]>
+  /** The tables that were in there, also the empty ones. */
+  found: SheetKey[]
+  unread: Unread[]
 }
 
 const slug = (text: string): string =>
@@ -225,12 +243,19 @@ const slug = (text: string): string =>
 /** Reads the tables out of a workbook, a document, or CSV files. null when none of the templates' tables is in there. */
 export function readGrids(grids: Grid[]): ReadTables | null {
   const tables = Object.fromEntries(SHEET_KEYS.map((k) => [k, []])) as unknown as Tables,
-    origins = Object.fromEntries(SHEET_KEYS.map((k) => [k, []])) as unknown as Record<SheetKey, Origin[]>
-  let found = false
+    origins = Object.fromEntries(SHEET_KEYS.map((k) => [k, []])) as unknown as Record<SheetKey, Origin[]>,
+    found = new Set<SheetKey>(),
+    unread: Unread[] = []
   for (const grid of grids) {
     const table = recognise(grid)
     if (!table) continue
-    found = true
+    found.add(table.sheet)
+    const from = (i: number): Origin => ({ grid: grid.name, line: i + 1, ...(grid.file ? { file: grid.file } : {}) }),
+      columns = grid.rows[table.head]!.map(clean).filter(
+        (name, c) =>
+          name && !table.columns[c] && grid.rows.slice(table.head + 1).some((cells) => clean(cells[c] ?? '')),
+      )
+    if (columns.length) unread.push({ ...from(table.head), columns })
     grid.rows.forEach((cells, i) => {
       if (i <= table.head) return
       const row: Row = {}
@@ -240,10 +265,10 @@ export function readGrids(grids: Grid[]): ReadTables | null {
       })
       if (!Object.keys(row).length) return
       tables[table.sheet].push(row)
-      origins[table.sheet].push({ grid: grid.name, line: i + 1 })
+      origins[table.sheet].push(from(i))
     })
   }
-  if (!found) return null
+  if (!found.size) return null
   // There is one company, also when nothing was written about it yet, or when it was written on two rows.
   tables.org.splice(0, Infinity, Object.assign({}, ...[...tables.org].reverse()))
 
@@ -303,5 +328,5 @@ export function readGrids(grids: Grid[]): ReadTables | null {
     }
     for (const row of tables[sheet]) row['id'] ||= nextId(tables, sheet)
   }
-  return { tables, origins }
+  return { tables, origins, found: [...found], unread }
 }

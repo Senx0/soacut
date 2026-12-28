@@ -1,7 +1,7 @@
-import { spawn } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize, sep } from 'node:path'
+import { launch as open } from './computer.ts'
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -61,17 +61,7 @@ export function serve({ root, port, launch, own }: ServeOptions): Promise<Runnin
     server.once('error', fail)
     server.listen(port, '127.0.0.1', () => {
       const url = `http://localhost:${(server.address() as { port: number }).port}`
-      if (launch) {
-        const [cmd, args] =
-          process.platform === 'darwin'
-            ? (['open', [url]] as const)
-            : process.platform === 'win32'
-              ? (['cmd', ['/c', 'start', '', url]] as const)
-              : (['xdg-open', [url]] as const)
-        spawn(cmd, args, { stdio: 'ignore', detached: true })
-          .on('error', () => {})
-          .unref()
-      }
+      if (launch) open(url)
       done({
         url,
         close: () => {

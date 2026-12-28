@@ -6,9 +6,12 @@
   "sideEffects": false,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./formats": "./src/formats/index.ts",
+    "./company": "./src/formats/company.ts"
   },
   "dependencies": {
+    "fflate": "0.8.4",
     "yaml": "2.9.1"
   }
 }

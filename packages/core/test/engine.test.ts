@@ -12,7 +12,7 @@ import {
   type GuardResult,
   type Model,
 } from '@soacut/core'
-import { AT, baydar } from './sample.ts'
+import { AT, baydar, randoms } from './sample.ts'
 
 const target = (m: Model, id: string, options = {}) =>
   analyze(m, { at: AT, ...options }).targets.find((t) => t.asset === id)!
@@ -255,8 +255,7 @@ describe('judging one control, one reason at a time', () => {
 })
 
 describe('engine against brute force on random networks', () => {
-  let seed = 20270115
-  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648
+  const rnd = randoms(20270115)
   const pick = <T>(list: readonly T[]): T => list[Math.floor(rnd() * list.length)]!
   const CONTROLS = ['A.8.2', 'A.8.3', 'A.8.5', 'A.8.7', 'A.8.16', 'A.8.22', 'A.6.3']
 

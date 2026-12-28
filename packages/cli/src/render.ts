@@ -10,11 +10,11 @@ import {
   type Lang,
   type Messages,
   type Model,
-  type Place,
   type Problem,
   type Status,
   type TargetChange,
 } from '@soacut/core'
+import type { Written } from '@soacut/core/company'
 
 const COLOR = { open: 'red', unproven: 'yellow', closed: 'green', fails: 'red', holds: 'green' } as const
 /** Colours switch off by themselves when output goes to a file or another program, or when NO_COLOR is set. */
@@ -56,7 +56,17 @@ function planLines(plan: FixPlan | null, title: { one: string; many: string }, t
       ]
 }
 
-export function renderCheck(model: Model, a: Analysis, lang: Lang): string {
+/** Where something is written: a file and its line, the way editors open them, or a file, a page of it, and a row. */
+export function spot(base: string, { file, line, table }: Written, lang: Lang): string {
+  if (table === undefined) return `${base ? `${base}/` : ''}${file}${line ? `:${line}` : ''}`
+  const p = <T>(ar: T, en: T): T => (lang === 'ar' ? ar : en),
+    own = file.slice(file.lastIndexOf('/') + 1).startsWith(`${table}.`), // a CSV file is one table, called like the file
+    page = [file, own ? '' : table].filter(Boolean).join(p('، ', ', '))
+  return line ? `${page}${p('، الصف ', ', row ')}${line}` : page
+}
+
+/** tables says that the company came in tables, so nobody there knows a file called connections.yaml. */
+export function renderCheck(model: Model, a: Analysis, lang: Lang, tables = false): string {
   const t = messages(model, lang),
     { pick } = t,
     out: string[] = []
@@ -85,7 +95,7 @@ export function renderCheck(model: Model, a: Analysis, lang: Lang): string {
     out.push(`${paint(x.status, t.status(x.status))}  ${t.node(x.asset)}`)
     if (x.isolated)
       out.push(
-        `  ${pick('لا يوجد طريق مسجل يوصل إليه من نقطة البداية. إذا كنت تتوقع غير هذا راجع connections.yaml', 'No recorded path leads here from the starting point. If that surprises you, check connections.yaml')}`,
+        `  ${pick(`لا يوجد طريق مسجل يوصل إليه من نقطة البداية. إذا كنت تتوقع غير هذا راجع ${tables ? 'جدول الوصلات' : 'connections.yaml'}`, `No recorded path leads here from the starting point. If that surprises you, check ${tables ? 'the Connections table' : 'connections.yaml'}`)}`,
       )
     else if (x.status === 'closed') {
       out.push(
@@ -136,7 +146,7 @@ export function renderCheck(model: Model, a: Analysis, lang: Lang): string {
     const best = a.fix_all.options[0]!
     out.push(
       pick(
-        `fewest changes تغلق كل الأهداف: ${a.fix_all.size}`,
+        `أقل تعديلات تغلق كل الأهداف: ${a.fix_all.size}`,
         `Fewest changes that close every target: ${a.fix_all.size}`,
       ),
       ...best.fixes.map((f, i) => `  ${i + 1}. ${t.fix(f)}`),
@@ -233,11 +243,11 @@ export function renderForecast(
   ].join('\n')
 }
 
-export function renderProblems(folder: string, problems: Problem[], lang: Lang): string {
+export function renderProblems(base: string, problems: (Written & Problem)[], lang: Lang): string {
   return problems
     .map(
       (p) =>
-        `${folder}/${p.file}:${p.line}  ${p.severity === 'error' ? paint('open', 'error') : paint('unproven', 'warning')}  ${p.code}  ${p.message[lang]}`,
+        `${spot(base, p, lang)}  ${p.severity === 'error' ? paint('open', 'error') : paint('unproven', 'warning')}  ${p.code}  ${p.message[lang]}`,
     )
     .join('\n')
 }
@@ -246,8 +256,8 @@ export function renderProblems(folder: string, problems: Problem[], lang: Lang):
 export function renderGithub(
   model: Model,
   a: Analysis,
-  where: Record<string, Place>,
-  folder: string,
+  where: Record<string, Written>,
+  base: string,
   lang: Lang,
   changes?: TargetChange[],
 ): string {
@@ -255,17 +265,17 @@ export function renderGithub(
     { pick } = t
   const data = (s: string) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A'),
     prop = (s: string) => data(s).replace(/:/g, '%3A').replace(/,/g, '%2C')
-  const spot = (x: Fix | GuardResult): Place => where[x.refs[0] ?? x.control ?? (x as Fix).connection!]!
+  const written = (x: Fix | GuardResult): Written => where[x.refs[0] ?? x.control ?? (x as Fix).connection!]!
   return a.targets
     .filter((x) => x.status !== 'closed')
     .flatMap((x) => {
       const change = changes?.find((c) => c.asset === x.asset)
       if (changes && change?.kind !== 'worse') return []
       const first = x.fix_all!.options[0]!.fixes[0]!,
-        at = spot(change?.because[0] ?? first)
+        at = written(change?.because[0] ?? first)
       const path = [t.node(x.path[0]!.from), ...x.path.map((s) => t.node(s.to))].join(pick(' ← ', ' > '))
       return [
-        `::${x.status === 'open' ? 'error' : 'warning'} file=${prop(`${folder}/${at.file}`)},line=${at.line},title=${prop(pick(`الطريق إلى ${t.node(x.asset)}: ${t.status(x.status)}`, `Path to ${t.node(x.asset)} is ${t.status(x.status)}`))}::${data(`${path}. ${pick('أول إصلاح', 'First fix')}: ${t.fix(first)}`)}`,
+        `::${x.status === 'open' ? 'error' : 'warning'} file=${prop(spot(base, { file: at.file, line: 0 }, lang))},line=${at.line},title=${prop(pick(`الطريق إلى ${t.node(x.asset)}: ${t.status(x.status)}`, `Path to ${t.node(x.asset)} is ${t.status(x.status)}`))}::${data(`${path}. ${pick('أول إصلاح', 'First fix')}: ${t.fix(first)}`)}`,
       ]
     })
     .join('\n')

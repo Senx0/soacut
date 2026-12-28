@@ -1,19 +1,10 @@
-import {
-  isWordList,
-  nameOf,
-  paperColumns,
-  paperRows,
-  SHEET_KEYS,
-  SHEETS,
-  WORDS,
-  type CellKind,
-  type Lang,
-  type SheetKey,
-  type Tables,
-  type Word,
-} from '@soacut/core'
-import type { Strings } from '../strings.ts'
+import { paperColumns, paperRows } from '../grids.ts'
+import { isWordList, SHEET_KEYS, SHEETS, type CellKind, type SheetKey } from '../sheets.ts'
+import { nameOf, type Tables } from '../tables.ts'
+import type { Lang } from '../types.ts'
+import { WORDS, type Word } from '../words.ts'
 import { writeDocx, type DocBlock } from './docx.ts'
+import type { Paper } from './paper.ts'
 import { columnName, writeXlsx, type Cell, type Page, type Rule, type Style } from './xlsx.ts'
 
 /** How wide a column is, in characters of Excel. Word shares the page out in the same proportions. */
@@ -54,7 +45,7 @@ const TOP = 4,
   LIST_ROWS = 200
 
 /** One workbook with a sheet for each table, drop-down lists wherever a choice exists, and a first sheet that explains it. */
-export function workbook(tables: Tables, lang: Lang, s: Strings['paper']): Uint8Array {
+export function workbook(tables: Tables, lang: Lang, s: Paper): Uint8Array {
   const rtl = lang === 'ar'
   const pages = SHEET_KEYS.map((sheet): Page => {
     const columns = paperColumns(sheet, tables),
@@ -197,7 +188,7 @@ export function workbook(tables: Tables, lang: Lang, s: Strings['paper']): Uint8
 }
 
 /** The same tables as a Word document, for people who would rather write than fill in a sheet. */
-export function documentOf(tables: Tables, lang: Lang, s: Strings['paper']): Uint8Array {
+export function documentOf(tables: Tables, lang: Lang, s: Paper): Uint8Array {
   const blocks: DocBlock[] = [
     { type: 'title', text: `SOACUT: ${s.guide}` },
     { type: 'text', text: s.intro },

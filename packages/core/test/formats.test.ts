@@ -4,6 +4,8 @@ import {
   analyze,
   checkTables,
   emptyTables,
+  FORMATS,
+  isWanted,
   loadIsms,
   markdownReport,
   SHEET_KEYS,
@@ -12,15 +14,14 @@ import {
   type Lang,
   type Tables,
 } from '@soacut/core'
-import { AT, baydar, files } from '../../core/test/sample.ts'
 import { csvText, readCsv } from '../src/formats/csv.ts'
 import { openPicked, reportFile, save } from '../src/formats/index.ts'
-import { FORMATS, isWanted } from '../src/pick.ts'
-import { strings } from '../src/strings.ts'
+import { paper } from '../src/formats/paper.ts'
+import { AT, baydar, files } from './sample.ts'
 
 const file = (path: string, text = path) => ({ path, bytes: strToU8(text) })
 const saved = (tables: Tables, format: (typeof FORMATS)[number], lang: Lang) => {
-  const { name, bytes } = save(tables, format, 'company', lang, strings(lang))
+  const { name, bytes } = save(tables, format, 'company', lang, 'site')
   return { path: name, bytes }
 }
 /** The company in a file, whatever the format. */
@@ -52,9 +53,9 @@ describe('the Excel template', () => {
   it('has a page that explains it, one for each table, and the lists behind them', () => {
     const names = [...book.matchAll(/<sheet name="([^"]+)"/g)].map((m) => m[1])
     expect(names).toEqual([
-      strings('ar').paper.guide,
+      paper('ar', 'site').guide,
       ...SHEET_KEYS.map((x) => SHEETS[x].title.ar),
-      strings('ar').paper.lists,
+      paper('ar', 'site').lists,
     ])
     expect(book.match(/state="hidden"/g)).toHaveLength(1)
     expect(pages.every(([, xml]) => xml.includes('rightToLeft="1"'))).toBe(true)

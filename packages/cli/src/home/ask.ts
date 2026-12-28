@@ -17,6 +17,7 @@ export interface Page<T> {
   search?: boolean // typing narrows the list
   top?: boolean // the first page: nothing to go back to
   shine?: boolean // the wordmark is on this page
+  live?: { look: () => string; value: T } // the answer that comes by itself when a file changes
 }
 /** Thrown to leave the tool from any page. */
 export const LEAVE = Symbol('leave')
@@ -25,6 +26,8 @@ const BACK = Symbol('back')
 /** Shows a page, waits for the user, and gives back what they chose. The pages themselves are in home.ts. */
 export class Asker {
   protected x: Texts
+  /** Which choice the last page was left on. Going back there marks it again. */
+  protected chosen = 0
   private lit = false // has the light passed over the wordmark?
   constructor(
     protected readonly screen: Screen,
@@ -41,8 +44,8 @@ export class Asker {
   }
   /** What the terminal says about itself comes first, then what the user picked. */
   protected paper(): Paper {
-    const { columns, depth, turns } = this.screen
-    return new Paper(columns, depth, this.settings.lang === 'ar', turns ?? this.settings.hold)
+    const { columns, depth, turns, letters } = this.screen
+    return new Paper(columns, depth, this.settings.lang === 'ar', turns ?? this.settings.hold, letters)
   }
 
   private keysLine(paper: Paper, keys: [name: string, does: string][]): string {
@@ -63,8 +66,19 @@ export class Asker {
     ])
   }
 
+  /** What to do with a text that arrived all at once, such as the path of a file that was dragged into the window. */
+  protected dropped(_text: string): void {}
+
   /** Shows a page and waits for a choice. Undefined means back. */
   protected async pick<T>(page: Page<T>): Promise<T | undefined> {
+    this.screen.watch(page.live?.look ?? null)
+    try {
+      return await this.choice(page)
+    } finally {
+      this.screen.watch(null)
+    }
+  }
+  private async choice<T>(page: Page<T>): Promise<T | undefined> {
     const { screen } = this,
       rows: Row<T | typeof BACK>[] = [
         ...page.rows,
@@ -111,8 +125,13 @@ export class Asker {
       else if (key === 'down') chosen = (chosen + 1) % options.length
       else if (key === 'first') chosen = 0
       else if (key === 'last') chosen = options.length - 1
-      else if (key === 'enter') {
+      else if (key === 'changed') {
+        if (!page.live) continue
+        this.chosen = chosen
+        return page.live.value
+      } else if (key === 'enter') {
         const { value } = options[chosen]!
+        this.chosen = chosen
         return value === BACK ? undefined : (value as T)
       } else if (key === 'erase') typed = [...typed].slice(0, -1).join('')
       else if (key === 'back') {
@@ -125,15 +144,16 @@ export class Asker {
   private other(key: Key | null, type?: (text: string) => void): void {
     if (key === 'stop') throw LEAVE
     if (typeof key !== 'object' || !key) return
+    if ([...key.text].length > 1) this.dropped(key.text)
     if (type) type(key.text)
     else if (['q', 'Q', 'ض'].includes(key.text)) throw LEAVE
   }
   /** A line of text from the user. Undefined means back. */
   protected async type(
     head: (paper: Paper) => string[],
-    { ask, enter }: { ask: string; enter: string },
+    { ask, enter, typed: before = '' }: { ask: string; enter: string; typed?: string },
   ): Promise<string | undefined> {
-    let typed = '',
+    let typed = before,
       drawn = false
     for (;;) {
       const paper = this.paper(),

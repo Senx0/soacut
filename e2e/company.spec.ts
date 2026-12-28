@@ -1,7 +1,9 @@
 import type { Locator, Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { save } from '../packages/core/src/formats/index.ts'
 import {
   emptyTables,
+  FORMATS,
   readyTables,
   SHEETS,
   tablesOf,
@@ -9,8 +11,6 @@ import {
   type SheetKey,
   type Tables,
 } from '../packages/core/src/index.ts'
-import { save } from '../packages/web/src/formats/index.ts'
-import { FORMATS } from '../packages/web/src/pick.ts'
 import { expect, expectFit, expectTargets, onPaper, REAL, s, sample, test } from './base.ts'
 
 const title = (page: Page) => page.locator('h1'),
@@ -36,7 +36,7 @@ async function withDraft(page: Page, tables: Tables, path: string, lang: Lang = 
 const upload = (files: Record<string, string>) =>
   Object.entries(files).map(([name, text]) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(text) }))
 const attached = (tables: Tables, format: (typeof FORMATS)[number], name = 'soacut-company') => {
-  const file = save(tables, format, name, 'ar', s)
+  const file = save(tables, format, name, 'ar', 'site')
   return { name: file.name, mimeType: file.type, buffer: Buffer.from(file.bytes) }
 }
 async function downloaded(page: Page, act: () => Promise<void>) {

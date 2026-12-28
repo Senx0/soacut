@@ -67,15 +67,24 @@ export interface Option<T> {
 export type Row<T> = Option<T> | { heading: string }
 export const isOption = <T>(row: Row<T>): row is Option<T> => 'value' in row
 
-/** The choices, with the chosen one on a green bar. Long lists show the part around it. */
+/** The choices, with the chosen one on a green bar and what it does. Long lists show the part around it. */
 export function menu<T>(paper: Paper, t: Messages | null, rows: Row<T>[], chosen: number, height: number): string[] {
   const options = rows.filter(isOption),
     plates = options.some((o) => o.status),
     plate = plates ? Math.max(...(['open', 'unproven', 'closed'] as const).map((s) => cells(t!.status(s)))) + 4 : 0,
     widest = Math.max(0, ...options.flatMap((o) => o.label).map(cells)),
-    // Notes stand beside the choices when all of them fit. In a narrow window they give their room away.
+    // Notes stand beside the choices when all of them fit. When they do not, the note of the chosen one stands under them.
     noted = 5 + plate + widest + Math.max(0, ...options.map((o) => cells(o.note ?? ''))) <= paper.room,
     label = noted ? widest : paper.room - 3 - plate
+  const notes = noted ? [] : options.map((o) => (o.note ? wrap(o.note, paper.room - 3) : [])),
+    deep = Math.max(0, ...notes.map((x) => x.length)),
+    under = deep
+      ? [
+          paper.line(),
+          ...Array.from({ length: deep }, (_, i) => paper.line(['   ', [notes[chosen]?.[i] ?? '', { fg: 'soft' }]])),
+        ]
+      : [],
+    room = height - under.length
   const several = options.some((o) => Array.isArray(o.label) && o.label.length > 1)
   let index = -1
   const blocks = rows.map((row, at) => {
@@ -108,7 +117,7 @@ export function menu<T>(paper: Paper, t: Messages | null, rows: Row<T>[], chosen
     return { index, lines: [...space, ...lines] }
   })
   const total = blocks.reduce((n, b) => n + b.lines.length, 0)
-  if (total <= height) return blocks.flatMap((b) => b.lines)
+  if (total <= room) return [...blocks.flatMap((b) => b.lines), ...under]
   // Too long for the window: grow around the chosen one until the room is used.
   const at = blocks.findIndex((b) => b.index === chosen)
   let from = at,
@@ -119,7 +128,7 @@ export function menu<T>(paper: Paper, t: Messages | null, rows: Row<T>[], chosen
       below = blocks[to + 1],
       down = below && (to - at <= at - from || !above) ? below : null,
       next = down ?? above
-    if (!next || used + next.lines.length > height - 1) break
+    if (!next || used + next.lines.length > room - 1) break
     used += next.lines.length
     if (down) to++
     else from--
@@ -131,6 +140,7 @@ export function menu<T>(paper: Paper, t: Messages | null, rows: Row<T>[], chosen
   return [
     ...blocks.slice(from, to + 1).flatMap((b) => b.lines),
     paper.line([[`   ${above ? `▲ ${above}   ` : ''}${below ? `▼ ${below}` : ''}`, { fg: 'faint' }]]),
+    ...under,
   ]
 }
 

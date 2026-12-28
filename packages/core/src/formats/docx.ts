@@ -1,4 +1,4 @@
-import type { Grid } from '@soacut/core'
+import type { Grid } from '../grids.ts'
 import { escape, walk } from './xml.ts'
 import { officeParts, pack } from './zip.ts'
 

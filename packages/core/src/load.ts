@@ -110,8 +110,10 @@ const ID_HINT: Partial<Record<FileKey, string>> = {
 const NODE = /^[a-z0-9]+(-[a-z0-9]+)*$/,
   CONTROL = /^(A\.[5-8]\.\d{1,2}|X-[A-Z0-9-]+)$/
 
+/** Years before this are of another calendar: 1448-07-19 is a day in the Hijri year 1448, and would count as long past. */
+const FIRST_YEAR = 1900
 const isDate = (v: unknown): v is string => {
-  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v) || Number(v.slice(0, 4)) < FIRST_YEAR) return false
   const d = new Date(`${v}T00:00:00Z`)
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v
 }

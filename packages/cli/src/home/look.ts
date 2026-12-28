@@ -1,7 +1,9 @@
-import { layout, visual } from './arabic.ts'
+import { apart, layout, needsHelp, stretches, visual } from './arabic.ts'
 
 /** How many colours the terminal can show, as Node reports it: none, 16, 256, or all of them. */
 export type Depth = 1 | 4 | 8 | 24
+/** What a terminal gets for Arabic: signs for joined letters, the same with each one apart, or the typed letters. */
+export type Letters = 'signs' | 'apart' | 'typed'
 export type RGB = readonly [red: number, green: number, blue: number]
 
 /** The colours of the site on its dark panel, then the same colour in terminals with 256 colours and with 16. */
@@ -48,8 +50,8 @@ export const toEdge = (ground: Color, depth: Depth): string =>
   depth > 1 ? `\x1b[${code(ground, true, depth)}m\x1b[K\x1b[0m` : '\x1b[K'
 
 /**
- * The same colour, one step off, too little to see. Some terminals that turn Arabic around treat neighbours of one colour
- * as one text and mix up their order, so in those every stretch gets a colour of its own.
+ * The same colour, one step off, too little to see. Some terminals treat neighbours of one colour as one text, and turn
+ * Arabic words or letters in it around, or move them. There every part has another colour than the one before it.
  */
 function twin(color: Color, depth: Depth): Color {
   if (depth !== 24 || typeof color === 'number') return color
@@ -116,6 +118,7 @@ export class Paper {
     readonly rtl = false,
     /** For terminals that turn Arabic around by themselves. */
     readonly hold = false,
+    readonly letters: Letters = 'signs',
   ) {
     this.full = Math.max(20, columns - 1) // the last cell stays empty, some terminals start a new line after it
     this.room = Math.min(92, this.full - 4)
@@ -125,24 +128,41 @@ export class Paper {
     return this.full
   }
   line(pieces: Piece[] = [], ground: Color = 'night'): string {
-    let left = this.full - this.side,
-      odd = false
+    const typed = this.letters === 'typed',
+      twins = this.hold || this.letters !== 'signs'
+    let left = this.full - this.side
     const drawn = pieces.map((piece) => {
       const [text, style] = typeof piece === 'string' ? [piece, {}] : piece,
-        cut = fit(text.replace(HIDDEN, ''), left)
+        cut = fit(text.replace(HIDDEN, ''), left),
+        full = { fg: 'white', bg: ground, ...style } as const
       left -= cells(cut)
-      const full = { fg: 'white', bg: ground, ...style } as const
-      if (!this.hold) return paint(visual(cut, this.rtl), full, this.depth)
-      return layout(cut, this.rtl)
-        .map((run) => {
-          odd = !odd
-          return paint(`\u200E${run.text}`, odd ? { ...full, fg: twin(full.fg, this.depth) } : full, this.depth)
-        })
-        .join('')
+      const parts = this.hold
+        ? layout(cut, this.rtl).map((run) => `\u200E${run.text}`)
+        : typed
+          ? stretches(visual(cut, this.rtl, true))
+          : this.letters === 'apart'
+            ? apart(visual(cut, this.rtl))
+            : [visual(cut, this.rtl)]
+      return parts.map((text) => ({ text, full }))
     })
-    const edge = paint(' '.repeat(this.side), { bg: ground }, this.depth),
-      rest = paint(' '.repeat(left), { bg: ground }, this.depth)
-    return (this.rtl ? [rest, ...drawn.reverse(), edge] : [edge, ...drawn, rest]).join('') + toEdge(ground, this.depth)
+    const line = (this.rtl ? drawn.reverse() : drawn).flat(),
+      margins = this.rtl ? [left, this.side] : [this.side, left],
+      [start, end] = margins.map((room) => paint(' '.repeat(room), { bg: ground }, this.depth))
+    let odd = false,
+      column = margins[0]! + 1,
+      again = ''
+    const words = line.map(({ text, full }, i) => {
+      if (text.trim()) odd = !odd
+      const style = twins && !odd ? { ...full, fg: twin(full.fg, this.depth) } : full,
+        word = text.trimEnd(),
+        roomAfter = word !== text || (line[i + 1]?.text ?? ' ').startsWith(' ')
+      // A mark that nobody sees helps a word that stands alone. The older window gives it a cell of its own and the other
+      // one does not, so the word is drawn once more at the end, and the mark comes onto the empty cell after it.
+      if (typed && roomAfter && needsHelp(word)) again += `\x1b[${column}G${paint(`${word}\u061C`, style, this.depth)}`
+      column += cells(text)
+      return paint(text, style, this.depth)
+    })
+    return [start, ...words, end].join('') + toEdge(ground, this.depth) + again
   }
   /** A text of any length, as lines. With a lead, the text stands beside it: "1. " or a word and its meaning. */
   text(text: string, style: Style = {}, lead: Piece = ''): string[] {

@@ -10,9 +10,10 @@ await build({
   platform: 'node',
   format: 'esm',
   target: 'node22',
-  // The Node build of the yaml package is CommonJS. Without createRequire the bundle crashes at start-up.
+  // The Node build of the yaml package is CommonJS. Without require the bundle crashes at start-up.
+  // fflate brings in createRequire under its own name, so here it gets another one.
   banner: {
-    js: "#!/usr/bin/env node\nimport { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);",
+    js: "#!/usr/bin/env node\nimport { createRequire as makeRequire } from 'node:module';\nconst require = makeRequire(import.meta.url);",
   },
 })
 if (existsSync('../web/dist')) cpSync('../web/dist', 'dist/web', { recursive: true })

@@ -2,6 +2,7 @@ import { parse, stringify } from 'yaml'
 import { CATALOG, CATALOG_BY_ID } from './catalog.ts'
 import { addDays, byId } from './engine.ts'
 import { loadIsms, SHAPE, type LoadResult, type Problem } from './load.ts'
+import { searchKey } from './search.ts'
 import { isWordList, SHEET_KEYS, SHEETS, type Column, type SheetKey } from './sheets.ts'
 import { NOT_SET, WORDS, type Word } from './words.ts'
 import type { Lang } from './types.ts'
@@ -252,7 +253,7 @@ function inWords(p: Problem, spot: Spot | undefined, tables: Tables): Word {
       ? { ar: `اكتب ${quote.ar}`, en: `Write “${column.label.en}”` }
       : { ar: `اختر ${quote.ar}`, en: `Choose ${quote.en}` }
   if (kind === 'date')
-    return { ar: `اكتب ${quote.ar} هكذا: \u200e2027-01-31`, en: `Write ${quote.en} like this: 2027-01-31` }
+    return { ar: `اكتب ${quote.ar} بالميلادي، هكذا: \u200e2027-01-31`, en: `Write ${quote.en} like this: 2027-01-31` }
   if (kind === 'minutes') return { ar: `اكتب ${quote.ar} رقماً صحيحاً`, en: `Write ${quote.en} as a whole number` }
   if (isWordList(kind))
     return both((lang) => {
@@ -266,9 +267,27 @@ function inWords(p: Problem, spot: Spot | undefined, tables: Tables): Word {
       ids(ofControls ? tables.controls : kind === 'node' ? [...tables.entries, ...tables.assets] : tables.assets),
     ),
     wrong = kind === 'id' || cell === 'all' ? undefined : listOf(cell).find((x) => !known.has(x))
+  if (/^[5-8]\.\d$/.test(cell))
+    return {
+      ar: `اكتب رقم الضابط كاملاً: A.${cell} أو A.${cell}0، لأن Excel يحذف الصفر الأخير`,
+      en: `Write the control’s number in full, A.${cell} or A.${cell}0, because Excel drops a zero at the end`,
+    }
+  if ((kind === 'control' || spot.sheet === 'controls') && listOf(cell).length > 1)
+    return {
+      ar: `اكتب ضابطاً واحداً في كل صف، وهنا أكثر من واحد: ${listOf(cell).join('، ')}`,
+      en: `Write one control in each row, here there are several: ${cell}`,
+    }
   if (!wrong) return p.message
   if (ofControls)
     return { ar: `لا يوجد ضابط بهذا الرقم: ${wrong}`, en: `There is no control with this number: ${wrong}` }
+  const same = [...tables.entries, ...tables.assets].filter((r) =>
+    [r['name'], r['name.en']].some((x) => x !== undefined && searchKey(x) === searchKey(wrong)),
+  )
+  if (same.length > 1)
+    return {
+      ar: `أكثر من سجل بهذا الاسم: ${wrong}. غيّر أحد الأسماء، أو اكتب الرمز بدل الاسم`,
+      en: `More than one record has this name: ${wrong}. Change one of the names, or write the id in place of the name`,
+    }
   return entry.has(wrong)
     ? both((lang) =>
         lang === 'ar'

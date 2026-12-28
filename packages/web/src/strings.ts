@@ -314,54 +314,6 @@ export function strings(lang: Lang) {
       way: (from: string, to: string) => p(`${from} ← ${to}`, `${from} → ${to}`),
       loading: p('لحظة...', 'One moment...'),
     },
-    paper: {
-      guide: p('كيف تعبّئ هذا الملف', 'How to fill this in'),
-      intro: p(
-        'هذه سجلات الـISMS في ثمانية جداول. عبّئها، ثم ارفق الملف في صفحة «شركتك» في موقع SOACUT لترى هل بقي طريق مفتوح.',
-        'These are the records of an ISMS in eight tables. Fill them in, then attach the file under “Your company” on the SOACUT site to see whether a path is still open.',
-      ),
-      sheet: p('الجدول', 'Table'),
-      holds: p('ماذا تكتب فيه', 'What goes in it'),
-      rulesTitle: p('قبل أن تبدأ', 'Before you start'),
-      rules: [
-        [
-          p('الترتيب', 'Order'),
-          p(
-            'الشركة، ثم الأصول، ثم الوصلات، ثم الضوابط. والبقية إذا كانت عندكم.',
-            'The company, then assets, connections, and controls. The rest if you have them.',
-          ),
-        ],
-        [
-          p('النجمة *', 'The star *'),
-          p('العمود الذي عليه نجمة لا بد أن يُعبّأ.', 'A column with a star must be filled in.'),
-        ],
-        [
-          p('أكثر من اسم', 'More than one'),
-          p(
-            'إذا احتاجت الخانة أكثر من اسم أو رقم فاكتب بينها فاصلة.',
-            'If a cell needs more than one name or number, put commas between them.',
-          ),
-        ],
-        [p('التاريخ', 'Dates'), p('ميلادي، ويُكتب هكذا: \u200e2027-01-31', 'Written like this: 2027-01-31')],
-        [
-          p('العناوين', 'Headings'),
-          p(
-            'لا تغيّر عناوين الأعمدة، لأن الموقع يقرأ الجداول بها.',
-            'Leave the column headings as they are. The site reads the tables by them.',
-          ),
-        ],
-        [
-          p('مثال معبّأ', 'A filled-in example'),
-          p(
-            'نزّل «الشركة الوهمية كاملة» من صفحة «شركتك» لترى كل خانة كيف تُكتب.',
-            'Download “The full fictional company” under “Your company” to see how every cell is written.',
-          ),
-        ],
-      ],
-      several: p('إذا كانت أكثر من واحد فاكتب بينها فاصلة', 'If there are several, put commas between them'),
-      lists: p('قوائم', 'Lists'),
-      all: p('الكل', 'All'),
-    },
     status: {
       open: p('مفتوح', 'Open'),
       unproven: p('غير مثبت', 'Unproven'),

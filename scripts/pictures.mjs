@@ -43,14 +43,57 @@ export async function fillIn(view, address) {
 
 const bundle = join(process.cwd(), 'node_modules/.cache/soacut-home.mjs')
 await build({
-  entryPoints: ['packages/cli/src/home/home.ts'],
+  stdin: {
+    contents: `export { home } from './packages/cli/src/home/home.ts'
+      export { openCompany } from './packages/core/src/formats/company.ts'
+      export { emptyTables, readyTables } from './packages/core/src/index.ts'
+      export { save } from './packages/core/src/formats/index.ts'`,
+    resolveDir: process.cwd(),
+    loader: 'ts',
+  },
   bundle: true,
   platform: 'node',
   format: 'esm',
-  external: ['yaml'],
+  external: ['yaml', 'fflate'],
   outfile: bundle,
 })
-const { home } = await import(pathToFileURL(bundle).href)
+const { emptyTables, home, openCompany, readyTables, save } = await import(pathToFileURL(bundle).href)
+
+/** A made-up computer for the pictures: two files on the desktop, one ready to read and one with its cells still empty. */
+function computer(lang) {
+  const desktop = 'C:\\Users\\Sara\\Desktop',
+    make = (tables, path) => [path, save(tables, 'xlsx', 'x', lang, 'terminal').bytes],
+    files = new Map([
+      make(readyTables('clinic', lang), `${desktop}\\${lang === 'ar' ? 'سجلات العيادة' : 'clinic records'}.xlsx`),
+      make(emptyTables(lang), `${desktop}\\${lang === 'ar' ? 'شركة جديدة' : 'new company'}.xlsx`),
+    ]),
+    entries = [...files.keys()].map((path, i) => ({
+      path,
+      name: path.slice(desktop.length + 1),
+      changed: Date.now() - i * 86_400_000,
+    }))
+  return {
+    settings: { lang },
+    save() {},
+    example: () => JSON.parse(readFileSync(join(SITE, 'isms.json'), 'utf8')),
+    read: ([path]) => ({
+      ...openCompany([{ path: path.replaceAll('\\', '/'), bytes: files.get(path) }], lang),
+      from: [path],
+      base: '',
+      path,
+    }),
+    locate: (typed) => ({ source: [typed], there: files.has(typed) }),
+    newest: () => ({ companies: true, files: entries.map((x) => ({ ...x, place: 'desktop' })) }),
+    companiesIn: (files) => files,
+    places: () => ['desktop', 'downloads', 'documents'].map((place) => ({ place, path: desktop })),
+    inside: () => ({ files: entries, folders: [] }),
+    shown: (path) => path,
+    keep: (name, bytes) => (files.set(`${desktop}\\${name}`, bytes), `${desktop}\\${name}`),
+    launch() {},
+    stamp: () => '',
+    serve: async () => ({ url: 'http://localhost:4173', close() {} }),
+  }
+}
 
 /**
  * Presses the keys in the real menu, on a window that only remembers what was drawn, and draws the page it ends on.
@@ -66,24 +109,17 @@ export async function drawTerminal({ lang, keys = [], columns, rows, height, pat
     rows,
     depth: 24,
     turns: false,
+    letters: 'signs',
     show: (top, tail, blank) => {
       head = top
       lines = [...top, ...tail, blank]
     },
     update: (tail, blank) => (lines = [...head, ...tail, blank]),
     over() {},
+    watch() {},
     key: async (limit) => (limit === undefined ? (left.shift() ?? 'stop') : null),
   }
-  await home(window, {
-    settings: { lang },
-    save() {},
-    read: () => JSON.parse(readFileSync(join(SITE, 'isms.json'), 'utf8')),
-    check: () => 'missing',
-    nearby: () => [],
-    vacant: () => 'isms',
-    shown: (folder) => folder,
-    serve: async () => ({ url: 'http://localhost:4173', close() {} }),
-  })
+  await home(window, computer(lang))
   if (height) lines = Array.from({ length: height }, (_, i) => lines[i] ?? lines.at(-1))
   const page = await browser.newPage({ viewport: { width: columns * 10, height: 700 }, deviceScaleFactor: 2 })
   await page.setContent('<style>body{margin:0}canvas{display:block}</style><canvas></canvas>')
